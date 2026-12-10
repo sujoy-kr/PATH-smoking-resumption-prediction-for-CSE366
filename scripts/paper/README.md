@@ -10,7 +10,8 @@ python scripts/paper/compare_models.py        # survival model vs six classifier
 python scripts/paper/temporal_validation.py   # train on early waves, test on later
 python scripts/paper/attrition.py             # who drops out
 python scripts/paper/figures.py               # pipeline, calibration, ROC
-python scripts/paper/tables.py                # run last: writes docs/paper_results.md
+python scripts/paper/tables.py                # writes docs/paper_results.md (needs the results above)
+python scripts/paper/paper_figures.py         # figures as they appear in the paper
 ```
 
 `common.py` holds loading and scoring; `corrected.py` fits the model with each correction on or off.

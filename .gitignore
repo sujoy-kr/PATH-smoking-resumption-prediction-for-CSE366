@@ -61,6 +61,7 @@ secrets.toml
 # Manuscript files (the cover page lists student IDs) and course material
 /paper/
 /paper notes on class/
+/submission/
 *.docx
 *.pptx
 *.zip
