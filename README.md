@@ -12,9 +12,9 @@ Health (PATH) Study adult files, waves 1–8:
 
 Each situation has its **own model** (interval-censored survival model with 100 bootstrap refits, plain JSON in
 `artifacts/v1/model.json`, no pickle). Protocol and held-out results:
-[docs/study_protocol.md](docs/study_protocol.md); short report:
-[docs/report.md](docs/report.md); limits:
-[docs/known_limitations.md](docs/known_limitations.md).
+[docs/study_protocol.md](docs/study_protocol.md); limits:
+[docs/known_limitations.md](docs/known_limitations.md). Model comparison, temporal
+validation, attrition, figures: [docs/paper_results.md](docs/paper_results.md).
 
 ## Run
 
@@ -48,20 +48,21 @@ then `python -m pytest -q -p no:cacheprovider`.
 
 | Model | ROC-AUC | Mean estimate | Observed-risk range |
 |---|---|---|---|
-| Former → return | 0.820 | 26.6% | 19.4–23.3% |
-| Current → stopping | 0.781 | 30.3% | 19.0–26.2% |
-| Never-established → regular smoker | 0.771 | 6.9% | 6.3–7.6% |
+| Former → return | 0.840 | 23.8% | 19.4–23.3% |
+| Current → stopping | 0.760 | 27.8% | 19.0–26.2% |
+| Never-established → regular smoker | 0.797 | 7.1% | 6.3–7.6% |
 
-For former and current smokers the mean estimate at 36+ months sits above the simple
-observed-risk range, so absolute percentages for those groups may be somewhat high
-(rankings are more reliable); the app says so. Personal confidence, exact timing and
-clinical use are **not** validated. Months are approximate (wave midpoints).
+For former and current smokers the mean estimate at the longer horizons is still
+slightly above the observed-risk range (rankings are more reliable than exact
+percentages). Personal confidence, exact timing and clinical use are **not**
+validated. Months are approximate (wave midpoints).
 
 ## Reproduce the study (needs the PATH files, which are not in Git)
 
 ```bash
 .venv/bin/python scripts/train.py           # writes data/, artifacts/, reports/
 .venv/bin/python scripts/verify_study.py --rebuild-cohort
+.venv/bin/python scripts/refit.py           # refit with the recorded inputs (overwrites v1)
 ```
 
 The script refuses to overwrite existing outputs: move `data/processed/v1`,
@@ -78,7 +79,8 @@ The script refuses to overwrite existing outputs: move `data/processed/v1`,
 | `configs/` | Study settings, input wording, PATH variable mapping | Yes |
 | `artifacts/v1/model.json` | Fitted model (JSON, no participant rows) | Yes |
 | `reports/v1/` | Aggregate results, manifest, verification | Yes |
-| `docs/` | Protocol, report, limitations, faculty guide | Yes |
+| `docs/` | Protocol, limitations, result tables | Yes |
+| `scripts/paper/`, `reports/paper/` | Experiments for the paper and their results | Yes |
 | `tests/` | Model, app and handoff tests | Yes |
 | `PATH/`, `data/`, `.venv/`, `releases/` | Raw survey data, processed cohort, environment, local archives | **No** |
 

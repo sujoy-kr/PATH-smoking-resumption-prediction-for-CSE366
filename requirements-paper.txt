@@ -1,0 +1,4 @@
+-r requirements-test.txt
+# Extra packages for the experiments in scripts/paper/.
+xgboost==3.4.1
+matplotlib==3.11.2

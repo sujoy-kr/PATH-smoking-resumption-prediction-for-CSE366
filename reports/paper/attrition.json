@@ -1,0 +1,1959 @@
+{
+  "former": {
+    "at_entry": {
+      "eligible_baselines": 14967,
+      "excluded_no_followup": 3050,
+      "excluded_fraction": 0.20378165296986703,
+      "excluded_fraction_by_wave": {
+        "1": 0.16673444489629932,
+        "2": 0.12443292287751134,
+        "3": 0.14386792452830188,
+        "4": 0.20165208940719145,
+        "5": 0.3423941453214846,
+        "6": 0.2278409090909091,
+        "7": 0.2554890219560878
+      },
+      "dropout_auc": 0.6107811818630775,
+      "differences": [
+        {
+          "variable": "last_cigarette_recency_days",
+          "level": "median",
+          "dropped": 365.25,
+          "retained": 365.25,
+          "smd": -0.09840998701752159
+        },
+        {
+          "variable": "age_band",
+          "level": "55–64",
+          "dropped": 0.10983606557377049,
+          "retained": 0.1415624737769573,
+          "smd": -0.09581243843337758
+        },
+        {
+          "variable": "education_level",
+          "level": "Bachelor or advanced degree",
+          "dropped": 0.19737704918032786,
+          "retained": 0.2328606192833767,
+          "smd": -0.08643533894839271
+        },
+        {
+          "variable": "prior_regular_cigarettes_per_day",
+          "level": "median",
+          "dropped": 15.0,
+          "retained": 15.0,
+          "smd": -0.07920350672993529
+        },
+        {
+          "variable": "age_band",
+          "level": "18–24",
+          "dropped": 0.20557377049180328,
+          "retained": 0.17462448602836284,
+          "smd": 0.07893736417357335
+        },
+        {
+          "variable": "social_satisfaction",
+          "level": "Extremely satisfied",
+          "dropped": 0.2514754098360656,
+          "retained": 0.22245531593521858,
+          "smd": 0.06828687666672399
+        },
+        {
+          "variable": "electronic_nicotine_p30d",
+          "level": "Yes",
+          "dropped": 0.23704918032786884,
+          "retained": 0.20978434169673577,
+          "smd": 0.06549132349407283
+        },
+        {
+          "variable": "education_level",
+          "level": "GED",
+          "dropped": 0.08360655737704918,
+          "retained": 0.06662750692288327,
+          "smd": 0.06445048363758912
+        },
+        {
+          "variable": "electronic_nicotine_p30d",
+          "level": "No",
+          "dropped": 0.761311475409836,
+          "retained": 0.7868591088361164,
+          "smd": -0.06112047495094656
+        },
+        {
+          "variable": "regular_smoking_months",
+          "level": "median",
+          "dropped": 120.0,
+          "retained": 120.0,
+          "smd": -0.054061224221434355
+        },
+        {
+          "variable": "employment_status",
+          "level": "Full-time, at least 35 hours/week",
+          "dropped": 0.5295081967213114,
+          "retained": 0.5030628513887724,
+          "smd": 0.05293730208526855
+        },
+        {
+          "variable": "mental_health",
+          "level": "Excellent",
+          "dropped": 0.23508196721311475,
+          "retained": 0.2136443735839557,
+          "smd": 0.05140607540299927
+        },
+        {
+          "variable": "emotional_problems_7d",
+          "level": "Never",
+          "dropped": 0.33049180327868855,
+          "retained": 0.3067886212973064,
+          "smd": 0.05088721002871751
+        },
+        {
+          "variable": "age_band",
+          "level": "45–54",
+          "dropped": 0.12229508196721312,
+          "retained": 0.13795418309977342,
+          "smd": -0.04655605658915439
+        },
+        {
+          "variable": "age_band",
+          "level": "25–34",
+          "dropped": 0.26459016393442625,
+          "retained": 0.2446924561550726,
+          "smd": 0.04568453724270282
+        },
+        {
+          "variable": "education_level",
+          "level": "High school graduate",
+          "dropped": 0.2262295081967213,
+          "retained": 0.20793823948980447,
+          "smd": 0.04437918488310524
+        },
+        {
+          "variable": "social_satisfaction",
+          "level": "Moderately satisfied",
+          "dropped": 0.24065573770491802,
+          "retained": 0.25954518754720146,
+          "smd": -0.043627851197732076
+        },
+        {
+          "variable": "emotional_problems_7d",
+          "level": "Rarely",
+          "dropped": 0.2862295081967213,
+          "retained": 0.304690777880339,
+          "smd": -0.04047140031254184
+        },
+        {
+          "variable": "social_satisfaction",
+          "level": "Very satisfied",
+          "dropped": 0.39147540983606555,
+          "retained": 0.4108416547788873,
+          "smd": -0.03951993672206086
+        },
+        {
+          "variable": "employment_status",
+          "level": "Part-time, under 15 hours/week",
+          "dropped": 0.03409836065573771,
+          "retained": 0.040530334815809345,
+          "smd": -0.03394115708256589
+        },
+        {
+          "variable": "education_level",
+          "level": "Some college or associate degree",
+          "dropped": 0.36721311475409835,
+          "retained": 0.3818914156247378,
+          "smd": -0.03033011053618672
+        },
+        {
+          "variable": "employment_status",
+          "level": "Part-time, 15–34 hours/week",
+          "dropped": 0.09770491803278689,
+          "retained": 0.10657044558194176,
+          "smd": -0.02927879810951096
+        },
+        {
+          "variable": "education_level",
+          "level": "Less than high school",
+          "dropped": 0.11639344262295082,
+          "retained": 0.10740958294872871,
+          "smd": 0.02850089567597854
+        },
+        {
+          "variable": "employment_status",
+          "level": "Not currently working for pay",
+          "dropped": 0.3321311475409836,
+          "retained": 0.34522111269614836,
+          "smd": -0.027661812416579855
+        },
+        {
+          "variable": "household_tobacco_any",
+          "level": "Yes",
+          "dropped": 0.26819672131147543,
+          "retained": 0.2798523118234455,
+          "smd": -0.02613458868820525
+        },
+        {
+          "variable": "home_combustible_smoking_rules",
+          "level": "Allowed in some places or at some times",
+          "dropped": 0.10557377049180328,
+          "retained": 0.11361919946295208,
+          "smd": -0.02575689284644891
+        },
+        {
+          "variable": "mental_health",
+          "level": "Good",
+          "dropped": 0.2760655737704918,
+          "retained": 0.2870688931778132,
+          "smd": -0.02446651378857115
+        },
+        {
+          "variable": "mental_health",
+          "level": "Very good",
+          "dropped": 0.30360655737704917,
+          "retained": 0.31417303012503145,
+          "smd": -0.022870886516531724
+        },
+        {
+          "variable": "emotional_problems_7d",
+          "level": "Sometimes",
+          "dropped": 0.24950819672131147,
+          "retained": 0.258034740286985,
+          "smd": -0.019594606047530175
+        },
+        {
+          "variable": "social_satisfaction",
+          "level": "Not at all satisfied",
+          "dropped": 0.037377049180327866,
+          "retained": 0.033901149618192496,
+          "smd": 0.018750080902875874
+        },
+        {
+          "variable": "age_band",
+          "level": "35–44",
+          "dropped": 0.16,
+          "retained": 0.16556180246706387,
+          "smd": -0.015066299450381005
+        },
+        {
+          "variable": "home_combustible_smoking_rules",
+          "level": "Allowed anywhere and at any time",
+          "dropped": 0.07901639344262296,
+          "retained": 0.0751867080641101,
+          "smd": 0.01435706847060747
+        },
+        {
+          "variable": "household_tobacco_any",
+          "level": "No",
+          "dropped": 0.5570491803278689,
+          "retained": 0.5634807417974322,
+          "smd": -0.012957859664441261
+        },
+        {
+          "variable": "mental_health",
+          "level": "Fair",
+          "dropped": 0.14032786885245901,
+          "retained": 0.14265335235378032,
+          "smd": -0.00667235806868044
+        },
+        {
+          "variable": "home_combustible_smoking_rules",
+          "level": "Not allowed anywhere or at any time",
+          "dropped": 0.8104918032786885,
+          "retained": 0.8080053704791474,
+          "smd": 0.006328547490633999
+        },
+        {
+          "variable": "emotional_problems_7d",
+          "level": "Very often",
+          "dropped": 0.04655737704918033,
+          "retained": 0.047663002433498365,
+          "smd": -0.005218320045599225
+        },
+        {
+          "variable": "age_band",
+          "level": "65+",
+          "dropped": 0.13704918032786886,
+          "retained": 0.1355206847360913,
+          "smd": 0.00445508606492211
+        },
+        {
+          "variable": "emotional_problems_7d",
+          "level": "Often",
+          "dropped": 0.08131147540983606,
+          "retained": 0.08038935973818914,
+          "smd": 0.0033826089486265268
+        },
+        {
+          "variable": "mental_health",
+          "level": "Poor",
+          "dropped": 0.040983606557377046,
+          "retained": 0.040865989762524126,
+          "smd": 0.000593676359565583
+        },
+        {
+          "variable": "social_satisfaction",
+          "level": "A little satisfied",
+          "dropped": 0.07213114754098361,
+          "retained": 0.0720818998069984,
+          "smd": 0.00019039253414894887
+        }
+      ]
+    },
+    "before_36_months": {
+      "rows": 9439,
+      "lost_before_horizon": 1455,
+      "lost_fraction": 0.1541476851361373,
+      "dropout_auc": 0.5940582625732564,
+      "differences": [
+        {
+          "variable": "age_band",
+          "level": "65+",
+          "dropped": 0.21512027491408936,
+          "retained": 0.13314128256513025,
+          "smd": 0.21745082253355802
+        },
+        {
+          "variable": "last_cigarette_recency_days",
+          "level": "median",
+          "dropped": 730.5,
+          "retained": 365.25,
+          "smd": 0.13244766498440771
+        },
+        {
+          "variable": "regular_smoking_months",
+          "level": "median",
+          "dropped": 124.5,
+          "retained": 120.0,
+          "smd": 0.11993667167700987
+        },
+        {
+          "variable": "emotional_problems_7d",
+          "level": "Never",
+          "dropped": 0.36013745704467354,
+          "retained": 0.31187374749499,
+          "smd": 0.10231345872674462
+        },
+        {
+          "variable": "age_band",
+          "level": "45–54",
+          "dropped": 0.11752577319587629,
+          "retained": 0.14829659318637275,
+          "smd": -0.09073461202424565
+        },
+        {
+          "variable": "mental_health",
+          "level": "Poor",
+          "dropped": 0.024054982817869417,
+          "retained": 0.03882765531062124,
+          "smd": -0.08472958965761435
+        },
+        {
+          "variable": "employment_status",
+          "level": "Not currently working for pay",
+          "dropped": 0.38006872852233675,
+          "retained": 0.34093186372745493,
+          "smd": 0.08157818218891157
+        },
+        {
+          "variable": "age_band",
+          "level": "25–34",
+          "dropped": 0.2013745704467354,
+          "retained": 0.22995991983967937,
+          "smd": -0.06954463475299733
+        },
+        {
+          "variable": "age_band",
+          "level": "55–64",
+          "dropped": 0.13058419243986255,
+          "retained": 0.15468436873747496,
+          "smd": -0.06895776769103154
+        },
+        {
+          "variable": "social_satisfaction",
+          "level": "Not at all satisfied",
+          "dropped": 0.019243986254295534,
+          "retained": 0.029809619238476952,
+          "smd": -0.0683472154048779
+        },
+        {
+          "variable": "electronic_nicotine_p30d",
+          "level": "Yes",
+          "dropped": 0.15257731958762888,
+          "retained": 0.1778557114228457,
+          "smd": -0.06810632555429623
+        },
+        {
+          "variable": "household_tobacco_any",
+          "level": "Yes",
+          "dropped": 0.24536082474226803,
+          "retained": 0.27429859719438876,
+          "smd": -0.06602240999720996
+        },
+        {
+          "variable": "electronic_nicotine_p30d",
+          "level": "No",
+          "dropped": 0.8426116838487973,
+          "retained": 0.8181362725450901,
+          "smd": 0.06524960675514628
+        },
+        {
+          "variable": "emotional_problems_7d",
+          "level": "Often",
+          "dropped": 0.06254295532646048,
+          "retained": 0.0784068136272545,
+          "smd": -0.06201114130176304
+        },
+        {
+          "variable": "emotional_problems_7d",
+          "level": "Very often",
+          "dropped": 0.030240549828178694,
+          "retained": 0.04133266533066132,
+          "smd": -0.059739445962721065
+        },
+        {
+          "variable": "employment_status",
+          "level": "Full-time, at least 35 hours/week",
+          "dropped": 0.47697594501718216,
+          "retained": 0.501002004008016,
+          "smd": -0.04807765934561742
+        },
+        {
+          "variable": "emotional_problems_7d",
+          "level": "Sometimes",
+          "dropped": 0.23848797250859108,
+          "retained": 0.2582665330661323,
+          "smd": -0.04578809754662393
+        },
+        {
+          "variable": "social_satisfaction",
+          "level": "Extremely satisfied",
+          "dropped": 0.24054982817869416,
+          "retained": 0.22369739478957915,
+          "smd": 0.039924898319829975
+        },
+        {
+          "variable": "mental_health",
+          "level": "Excellent",
+          "dropped": 0.23711340206185566,
+          "retained": 0.2218186372745491,
+          "smd": 0.03637973651852737
+        },
+        {
+          "variable": "home_combustible_smoking_rules",
+          "level": "Not allowed anywhere or at any time",
+          "dropped": 0.8240549828178694,
+          "retained": 0.810245490981964,
+          "smd": 0.03573130182570221
+        },
+        {
+          "variable": "employment_status",
+          "level": "Part-time, 15–34 hours/week",
+          "dropped": 0.10034364261168385,
+          "retained": 0.11034569138276554,
+          "smd": -0.03258460380124076
+        },
+        {
+          "variable": "mental_health",
+          "level": "Very good",
+          "dropped": 0.3402061855670103,
+          "retained": 0.3252755511022044,
+          "smd": 0.03169074441486316
+        },
+        {
+          "variable": "home_combustible_smoking_rules",
+          "level": "Allowed anywhere and at any time",
+          "dropped": 0.06941580756013746,
+          "retained": 0.07690380761523045,
+          "smd": -0.028758883850621107
+        },
+        {
+          "variable": "mental_health",
+          "level": "Fair",
+          "dropped": 0.12233676975945017,
+          "retained": 0.13188877755511022,
+          "smd": -0.028679108520426898
+        },
+        {
+          "variable": "prior_regular_cigarettes_per_day",
+          "level": "median",
+          "dropped": 20.0,
+          "retained": 15.0,
+          "smd": 0.028369909145623498
+        },
+        {
+          "variable": "social_satisfaction",
+          "level": "A little satisfied",
+          "dropped": 0.06323024054982818,
+          "retained": 0.07026553106212424,
+          "smd": -0.02819076919114052
+        },
+        {
+          "variable": "home_combustible_smoking_rules",
+          "level": "Allowed in some places or at some times",
+          "dropped": 0.10171821305841924,
+          "retained": 0.11034569138276554,
+          "smd": -0.028025097540615048
+        },
+        {
+          "variable": "household_tobacco_any",
+          "level": "No",
+          "dropped": 0.5883161512027492,
+          "retained": 0.5757765531062125,
+          "smd": 0.0254258724260211
+        },
+        {
+          "variable": "education_level",
+          "level": "GED",
+          "dropped": 0.058419243986254296,
+          "retained": 0.06412825651302605,
+          "smd": -0.023805924237500473
+        },
+        {
+          "variable": "employment_status",
+          "level": "Part-time, under 15 hours/week",
+          "dropped": 0.03917525773195876,
+          "retained": 0.04308617234468938,
+          "smd": -0.019694118883554667
+        },
+        {
+          "variable": "education_level",
+          "level": "High school graduate",
+          "dropped": 0.2027491408934708,
+          "retained": 0.19501503006012025,
+          "smd": 0.019376918778266135
+        },
+        {
+          "variable": "mental_health",
+          "level": "Good",
+          "dropped": 0.2728522336769759,
+          "retained": 0.281187374749499,
+          "smd": -0.018625724608364903
+        },
+        {
+          "variable": "age_band",
+          "level": "35–44",
+          "dropped": 0.16907216494845362,
+          "retained": 0.1632014028056112,
+          "smd": 0.015773485963062935
+        },
+        {
+          "variable": "age_band",
+          "level": "18–24",
+          "dropped": 0.16563573883161511,
+          "retained": 0.17071643286573146,
+          "smd": -0.013584236632635884
+        },
+        {
+          "variable": "social_satisfaction",
+          "level": "Moderately satisfied",
+          "dropped": 0.252233676975945,
+          "retained": 0.2567635270541082,
+          "smd": -0.01039974686126075
+        },
+        {
+          "variable": "social_satisfaction",
+          "level": "Very satisfied",
+          "dropped": 0.4233676975945017,
+          "retained": 0.41846192384769537,
+          "smd": 0.009936754093632824
+        },
+        {
+          "variable": "education_level",
+          "level": "Bachelor or advanced degree",
+          "dropped": 0.24398625429553264,
+          "retained": 0.24824649298597196,
+          "smd": -0.009890467799883633
+        },
+        {
+          "variable": "emotional_problems_7d",
+          "level": "Rarely",
+          "dropped": 0.30652920962199315,
+          "retained": 0.30811623246492986,
+          "smd": -0.003439703546132346
+        },
+        {
+          "variable": "education_level",
+          "level": "Less than high school",
+          "dropped": 0.10515463917525773,
+          "retained": 0.10433366733466934,
+          "smd": 0.0026809590044680567
+        },
+        {
+          "variable": "education_level",
+          "level": "Some college or associate degree",
+          "dropped": 0.38556701030927837,
+          "retained": 0.38577154308617234,
+          "smd": -0.0004201982940889761
+        }
+      ]
+    }
+  },
+  "current": {
+    "at_entry": {
+      "eligible_baselines": 20820,
+      "excluded_no_followup": 4479,
+      "excluded_fraction": 0.21512968299711815,
+      "excluded_fraction_by_wave": {
+        "1": 0.18593229258024907,
+        "2": 0.11950549450549451,
+        "3": 0.18566037735849056,
+        "4": 0.2518676627534685,
+        "5": 0.38283208020050125,
+        "6": 0.2587117212249208,
+        "7": 0.2922837100545596
+      },
+      "dropout_auc": 0.611964948475666,
+      "differences": [
+        {
+          "variable": "age_band",
+          "level": "18–24",
+          "dropped": 0.294931904442956,
+          "retained": 0.24545621442996143,
+          "smd": 0.11158998302637443
+        },
+        {
+          "variable": "regular_smoking_months",
+          "level": "median",
+          "dropped": 147.0,
+          "retained": 180.0,
+          "smd": -0.0969805619774626
+        },
+        {
+          "variable": "quit_plan_timeframe",
+          "level": "6",
+          "dropped": 0.14891716901093993,
+          "retained": 0.11767945658160456,
+          "smd": 0.09200068909948159
+        },
+        {
+          "variable": "employment_status",
+          "level": "Full-time, at least 35 hours/week",
+          "dropped": 0.4931904442956017,
+          "retained": 0.44985007037513003,
+          "smd": 0.08690362733771312
+        },
+        {
+          "variable": "age_band",
+          "level": "45–54",
+          "dropped": 0.13150256753739675,
+          "retained": 0.15904779389266263,
+          "smd": -0.07822930063020322
+        },
+        {
+          "variable": "employment_status",
+          "level": "Not currently working for pay",
+          "dropped": 0.34070104934137085,
+          "retained": 0.3765375436019827,
+          "smd": -0.07477459414397258
+        },
+        {
+          "variable": "emotional_problems_7d",
+          "level": "Never",
+          "dropped": 0.28711766019200713,
+          "retained": 0.25414601309589374,
+          "smd": 0.07426376966837044
+        },
+        {
+          "variable": "age_band",
+          "level": "55–64",
+          "dropped": 0.10381781647689216,
+          "retained": 0.126552842543296,
+          "smd": -0.07126006398867674
+        },
+        {
+          "variable": "mental_health",
+          "level": "Excellent",
+          "dropped": 0.18709533377986157,
+          "retained": 0.1611896456765192,
+          "smd": 0.06835081028996838
+        },
+        {
+          "variable": "household_tobacco_any",
+          "level": "Yes",
+          "dropped": 0.49765572672471536,
+          "retained": 0.5277522795422557,
+          "smd": -0.06023985089878523
+        },
+        {
+          "variable": "education_level",
+          "level": "Some college or associate degree",
+          "dropped": 0.31971422192453675,
+          "retained": 0.34624563980172574,
+          "smd": -0.05631889168565561
+        },
+        {
+          "variable": "tobacco_addiction_self",
+          "level": "1",
+          "dropped": 0.2167894619334673,
+          "retained": 0.195336882687718,
+          "smd": 0.05305656311527502
+        },
+        {
+          "variable": "employment_status",
+          "level": "Part-time, 15–34 hours/week",
+          "dropped": 0.10605045769144898,
+          "retained": 0.12245272627134203,
+          "smd": -0.0515776995084327
+        },
+        {
+          "variable": "education_level",
+          "level": "High school graduate",
+          "dropped": 0.27707077472650143,
+          "retained": 0.25481916651367725,
+          "smd": 0.05037776966557643
+        },
+        {
+          "variable": "age_band",
+          "level": "65+",
+          "dropped": 0.07189104710872962,
+          "retained": 0.059788262652224464,
+          "smd": 0.04881576931300032
+        },
+        {
+          "variable": "electronic_nicotine_p30d",
+          "level": "Yes",
+          "dropped": 0.2993971868720697,
+          "retained": 0.2780123615445811,
+          "smd": 0.04720355466365892
+        },
+        {
+          "variable": "electronic_nicotine_p30d",
+          "level": "No",
+          "dropped": 0.695244474212994,
+          "retained": 0.7157456703996083,
+          "smd": -0.04498790509547721
+        },
+        {
+          "variable": "home_combustible_smoking_rules",
+          "level": "Not allowed anywhere or at any time",
+          "dropped": 0.5900870730073677,
+          "retained": 0.5697937702710972,
+          "smd": 0.041124192994159876
+        },
+        {
+          "variable": "age_band",
+          "level": "35–44",
+          "dropped": 0.154498772047332,
+          "retained": 0.16951226975093323,
+          "smd": -0.040755530271181145
+        },
+        {
+          "variable": "mental_health",
+          "level": "Poor",
+          "dropped": 0.06720250055816031,
+          "retained": 0.07698427268832997,
+          "smd": -0.037826429959832424
+        },
+        {
+          "variable": "household_tobacco_any",
+          "level": "No",
+          "dropped": 0.3413708417057379,
+          "retained": 0.3251942965546784,
+          "smd": 0.0343219938898765
+        },
+        {
+          "variable": "home_combustible_smoking_rules",
+          "level": "Allowed in some places or at some times",
+          "dropped": 0.20785889707524,
+          "retained": 0.22165106174652713,
+          "smd": -0.033590731553976454
+        },
+        {
+          "variable": "minutes_to_first_cigarette",
+          "level": "median",
+          "dropped": 30.0,
+          "retained": 30.0,
+          "smd": -0.031747852235792164
+        },
+        {
+          "variable": "employment_status",
+          "level": "Part-time, under 15 hours/week",
+          "dropped": 0.050904219691895514,
+          "retained": 0.04430573404320421,
+          "smd": 0.03099286167394163
+        },
+        {
+          "variable": "tobacco_addiction_self",
+          "level": "3",
+          "dropped": 0.36570663094440725,
+          "retained": 0.3806376598739367,
+          "smd": -0.030875409663187522
+        },
+        {
+          "variable": "emotional_problems_7d",
+          "level": "Sometimes",
+          "dropped": 0.26992632283991963,
+          "retained": 0.2832140015910899,
+          "smd": -0.029709555930242076
+        },
+        {
+          "variable": "emotional_problems_7d",
+          "level": "Often",
+          "dropped": 0.11029247599910694,
+          "retained": 0.11933174224343675,
+          "smd": -0.02835732420085572
+        },
+        {
+          "variable": "mental_health",
+          "level": "Fair",
+          "dropped": 0.1917838803304309,
+          "retained": 0.20286396181384247,
+          "smd": -0.027843575769137947
+        },
+        {
+          "variable": "home_combustible_smoking_rules",
+          "level": "Allowed anywhere and at any time",
+          "dropped": 0.19379325742353204,
+          "retained": 0.20445505171042164,
+          "smd": -0.02670080948737306
+        },
+        {
+          "variable": "education_level",
+          "level": "Bachelor or advanced degree",
+          "dropped": 0.10225496762670239,
+          "retained": 0.11033596475123922,
+          "smd": -0.026220919796993383
+        },
+        {
+          "variable": "education_level",
+          "level": "GED",
+          "dropped": 0.11542755079258762,
+          "retained": 0.10752095954959917,
+          "smd": 0.025124721444360256
+        },
+        {
+          "variable": "emotional_problems_7d",
+          "level": "Very often",
+          "dropped": 0.07032819825853985,
+          "retained": 0.0760663362095343,
+          "smd": -0.02203211797581094
+        },
+        {
+          "variable": "emotional_problems_7d",
+          "level": "Rarely",
+          "dropped": 0.2560839473096673,
+          "retained": 0.2639985313016339,
+          "smd": -0.018043504568859677
+        },
+        {
+          "variable": "quit_plan_timeframe",
+          "level": "1",
+          "dropped": 0.07323063183746371,
+          "retained": 0.06957958509271159,
+          "smd": 0.014179160569839663
+        },
+        {
+          "variable": "tobacco_addiction_self",
+          "level": "2",
+          "dropped": 0.4083500781424425,
+          "retained": 0.4152744630071599,
+          "smd": -0.014069683337843676
+        },
+        {
+          "variable": "tried_to_quit_12m",
+          "level": "1",
+          "dropped": 0.3063183746371958,
+          "retained": 0.301266752340738,
+          "smd": 0.010984480526905824
+        },
+        {
+          "variable": "tried_to_quit_12m",
+          "level": "0",
+          "dropped": 0.6827416834114758,
+          "retained": 0.687718009913714,
+          "smd": -0.010715197778462356
+        },
+        {
+          "variable": "quit_plan_timeframe",
+          "level": "5",
+          "dropped": 0.15896405447644563,
+          "retained": 0.16278073557309833,
+          "smd": -0.010388120151327545
+        },
+        {
+          "variable": "mental_health",
+          "level": "Good",
+          "dropped": 0.2973878097789685,
+          "retained": 0.3018787099932685,
+          "smd": -0.009803493298361032
+        },
+        {
+          "variable": "age_band",
+          "level": "25–34",
+          "dropped": 0.24335789238669345,
+          "retained": 0.23952022520041613,
+          "smd": 0.0089675265494298
+        },
+        {
+          "variable": "mental_health",
+          "level": "Very good",
+          "dropped": 0.2511721366376423,
+          "retained": 0.25451318768741205,
+          "smd": -0.0076869686361504715
+        },
+        {
+          "variable": "education_level",
+          "level": "Less than high school",
+          "dropped": 0.1730296941281536,
+          "retained": 0.17575423780674376,
+          "smd": -0.007180362688962915
+        },
+        {
+          "variable": "cigarettes_per_day",
+          "level": "median",
+          "dropped": 10.0,
+          "retained": 10.0,
+          "smd": -0.0068936279264366854
+        },
+        {
+          "variable": "quit_plan_timeframe",
+          "level": "3",
+          "dropped": 0.1357445858450547,
+          "retained": 0.13365155131264916,
+          "smd": 0.00613075432726373
+        },
+        {
+          "variable": "quit_plan_timeframe",
+          "level": "4",
+          "dropped": 0.20763563295378432,
+          "retained": 0.2094731044611713,
+          "smd": -0.004522739093026868
+        },
+        {
+          "variable": "quit_plan_timeframe",
+          "level": "2",
+          "dropped": 0.08037508372404555,
+          "retained": 0.08126797625604308,
+          "smd": -0.0032759428578586648
+        }
+      ]
+    },
+    "before_36_months": {
+      "rows": 14731,
+      "lost_before_horizon": 2665,
+      "lost_fraction": 0.1809110040051592,
+      "dropout_auc": 0.5924416024560353,
+      "differences": [
+        {
+          "variable": "minutes_to_first_cigarette",
+          "level": "median",
+          "dropped": 30.0,
+          "retained": 30.0,
+          "smd": -0.1828680567178813
+        },
+        {
+          "variable": "tobacco_addiction_self",
+          "level": "1",
+          "dropped": 0.14221388367729831,
+          "retained": 0.1921929388363998,
+          "smd": -0.1342369368478147
+        },
+        {
+          "variable": "tobacco_addiction_self",
+          "level": "3",
+          "dropped": 0.43564727954971855,
+          "retained": 0.3810707773910161,
+          "smd": 0.11120538190862878
+        },
+        {
+          "variable": "age_band",
+          "level": "65+",
+          "dropped": 0.07842401500938086,
+          "retained": 0.05445052212829438,
+          "smd": 0.09637342629077482
+        },
+        {
+          "variable": "education_level",
+          "level": "Bachelor or advanced degree",
+          "dropped": 0.08893058161350845,
+          "retained": 0.11403944969335322,
+          "smd": -0.0832221963185089
+        },
+        {
+          "variable": "household_tobacco_any",
+          "level": "No",
+          "dropped": 0.2923076923076923,
+          "retained": 0.32670313276976626,
+          "smd": -0.07445388017192402
+        },
+        {
+          "variable": "education_level",
+          "level": "GED",
+          "dropped": 0.1275797373358349,
+          "retained": 0.10392839383391347,
+          "smd": 0.07397722591714917
+        },
+        {
+          "variable": "home_combustible_smoking_rules",
+          "level": "Allowed anywhere and at any time",
+          "dropped": 0.2326454033771107,
+          "retained": 0.20595060500580142,
+          "smd": 0.06454947823263651
+        },
+        {
+          "variable": "quit_plan_timeframe",
+          "level": "6",
+          "dropped": 0.12345215759849906,
+          "retained": 0.10367976131277971,
+          "smd": 0.06234805816521046
+        },
+        {
+          "variable": "emotional_problems_7d",
+          "level": "Never",
+          "dropped": 0.2795497185741088,
+          "retained": 0.25227913144372616,
+          "smd": 0.06175286542543414
+        },
+        {
+          "variable": "age_band",
+          "level": "45–54",
+          "dropped": 0.14446529080675422,
+          "retained": 0.16666666666666666,
+          "smd": -0.061283491853418665
+        },
+        {
+          "variable": "quit_plan_timeframe",
+          "level": "1",
+          "dropped": 0.05666041275797373,
+          "retained": 0.06911984087518648,
+          "smd": -0.051339857375856446
+        },
+        {
+          "variable": "regular_smoking_months",
+          "level": "median",
+          "dropped": 180.0,
+          "retained": 182.0,
+          "smd": 0.049833231088380385
+        },
+        {
+          "variable": "tried_to_quit_12m",
+          "level": "0",
+          "dropped": 0.7133208255159474,
+          "retained": 0.6938504889772915,
+          "smd": 0.04264460182780608
+        },
+        {
+          "variable": "home_combustible_smoking_rules",
+          "level": "Not allowed anywhere or at any time",
+          "dropped": 0.5437148217636022,
+          "retained": 0.5640643129454666,
+          "smd": -0.04094602706234538
+        },
+        {
+          "variable": "age_band",
+          "level": "18–24",
+          "dropped": 0.2622889305816135,
+          "retained": 0.24465440079562406,
+          "smd": 0.04054761009489253
+        },
+        {
+          "variable": "cigarettes_per_day",
+          "level": "median",
+          "dropped": 10.0,
+          "retained": 10.0,
+          "smd": 0.03865438167232656
+        },
+        {
+          "variable": "education_level",
+          "level": "Some college or associate degree",
+          "dropped": 0.33433395872420263,
+          "retained": 0.3523951599535886,
+          "smd": -0.03804392312783762
+        },
+        {
+          "variable": "mental_health",
+          "level": "Excellent",
+          "dropped": 0.17560975609756097,
+          "retained": 0.16177689375103596,
+          "smd": 0.036945075445386805
+        },
+        {
+          "variable": "emotional_problems_7d",
+          "level": "Sometimes",
+          "dropped": 0.2682926829268293,
+          "retained": 0.2840212166418034,
+          "smd": -0.03518481238778117
+        },
+        {
+          "variable": "tried_to_quit_12m",
+          "level": "1",
+          "dropped": 0.27879924953095686,
+          "retained": 0.29330349743079726,
+          "smd": -0.03209930593817249
+        },
+        {
+          "variable": "mental_health",
+          "level": "Poor",
+          "dropped": 0.0701688555347092,
+          "retained": 0.07608155146693188,
+          "smd": -0.02271273679413053
+        },
+        {
+          "variable": "education_level",
+          "level": "High school graduate",
+          "dropped": 0.2607879924953096,
+          "retained": 0.2512846013591911,
+          "smd": 0.021775979681977732
+        },
+        {
+          "variable": "quit_plan_timeframe",
+          "level": "2",
+          "dropped": 0.07542213883677298,
+          "retained": 0.08105420188960716,
+          "smd": -0.02097358567299525
+        },
+        {
+          "variable": "quit_plan_timeframe",
+          "level": "4",
+          "dropped": 0.20112570356472795,
+          "retained": 0.2095972153157633,
+          "smd": -0.020972031897732273
+        },
+        {
+          "variable": "employment_status",
+          "level": "Part-time, under 15 hours/week",
+          "dropped": 0.04202626641651032,
+          "retained": 0.04624564893088016,
+          "smd": -0.020543643466079935
+        },
+        {
+          "variable": "household_tobacco_any",
+          "level": "Yes",
+          "dropped": 0.5444652908067542,
+          "retained": 0.5344770429305487,
+          "smd": 0.020040039827705025
+        },
+        {
+          "variable": "age_band",
+          "level": "55–64",
+          "dropped": 0.12307692307692308,
+          "retained": 0.1296204210177358,
+          "smd": -0.019695935663461648
+        },
+        {
+          "variable": "emotional_problems_7d",
+          "level": "Very often",
+          "dropped": 0.07129455909943715,
+          "retained": 0.07633018398806564,
+          "smd": -0.01926014005675561
+        },
+        {
+          "variable": "quit_plan_timeframe",
+          "level": "3",
+          "dropped": 0.13883677298311445,
+          "retained": 0.13260401127134097,
+          "smd": 0.01819905413353531
+        },
+        {
+          "variable": "age_band",
+          "level": "35–44",
+          "dropped": 0.16397748592870545,
+          "retained": 0.17023039946958396,
+          "smd": -0.016761347231437174
+        },
+        {
+          "variable": "mental_health",
+          "level": "Good",
+          "dropped": 0.2953095684803002,
+          "retained": 0.30258577821979116,
+          "smd": -0.015894472423335946
+        },
+        {
+          "variable": "emotional_problems_7d",
+          "level": "Often",
+          "dropped": 0.11369606003752346,
+          "retained": 0.11876346759489474,
+          "smd": -0.01581142611099324
+        },
+        {
+          "variable": "age_band",
+          "level": "25–34",
+          "dropped": 0.2277673545966229,
+          "retained": 0.23421183490800596,
+          "smd": -0.015291084120496613
+        },
+        {
+          "variable": "electronic_nicotine_p30d",
+          "level": "No",
+          "dropped": 0.7302063789868668,
+          "retained": 0.7235206364992541,
+          "smd": 0.01500533070064465
+        },
+        {
+          "variable": "electronic_nicotine_p30d",
+          "level": "Yes",
+          "dropped": 0.26303939962476547,
+          "retained": 0.2696005304160451,
+          "smd": -0.014843470123133052
+        },
+        {
+          "variable": "education_level",
+          "level": "Less than high school",
+          "dropped": 0.17973733583489682,
+          "retained": 0.1741256423006796,
+          "smd": 0.014705680470636273
+        },
+        {
+          "variable": "home_combustible_smoking_rules",
+          "level": "Allowed in some places or at some times",
+          "dropped": 0.2198874296435272,
+          "retained": 0.22584120669650257,
+          "smd": -0.014306552187900938
+        },
+        {
+          "variable": "mental_health",
+          "level": "Fair",
+          "dropped": 0.19624765478424014,
+          "retained": 0.2013094646113045,
+          "smd": -0.012683920383748593
+        },
+        {
+          "variable": "employment_status",
+          "level": "Full-time, at least 35 hours/week",
+          "dropped": 0.44652908067542213,
+          "retained": 0.4415713575335654,
+          "smd": 0.00997823779175746
+        },
+        {
+          "variable": "tobacco_addiction_self",
+          "level": "2",
+          "dropped": 0.4135084427767355,
+          "retained": 0.4169567379413227,
+          "smd": -0.006997933240990004
+        },
+        {
+          "variable": "emotional_problems_7d",
+          "level": "Rarely",
+          "dropped": 0.2626641651031895,
+          "retained": 0.26570528758494943,
+          "smd": -0.006897603764987841
+        },
+        {
+          "variable": "employment_status",
+          "level": "Part-time, 15–34 hours/week",
+          "dropped": 0.12457786116322701,
+          "retained": 0.12638819824299685,
+          "smd": -0.005464928061472706
+        },
+        {
+          "variable": "mental_health",
+          "level": "Very good",
+          "dropped": 0.25853658536585367,
+          "retained": 0.256340129288911,
+          "smd": 0.005023668913290623
+        },
+        {
+          "variable": "employment_status",
+          "level": "Not currently working for pay",
+          "dropped": 0.38123827392120074,
+          "retained": 0.3788330847008122,
+          "smd": 0.0049551299394531454
+        },
+        {
+          "variable": "quit_plan_timeframe",
+          "level": "5",
+          "dropped": 0.15872420262664166,
+          "retained": 0.15721863086358362,
+          "smd": 0.004128095278444785
+        }
+      ]
+    }
+  },
+  "never": {
+    "at_entry": {
+      "eligible_baselines": 37913,
+      "excluded_no_followup": 8110,
+      "excluded_fraction": 0.2139107957692612,
+      "excluded_fraction_by_wave": {
+        "1": 0.18464547060307848,
+        "2": 0.10716400236826525,
+        "3": 0.12568008705114256,
+        "4": 0.22843278217109994,
+        "5": 0.3137770584665183,
+        "6": 0.2208955223880597,
+        "7": 0.2647866234090342
+      },
+      "dropout_auc": 0.6081864126009873,
+      "differences": [
+        {
+          "variable": "electronic_nicotine_p30d",
+          "level": "Yes",
+          "dropped": 0.14759556103575833,
+          "retained": 0.10810992181995101,
+          "smd": 0.11845397107636052
+        },
+        {
+          "variable": "electronic_nicotine_p30d",
+          "level": "No",
+          "dropped": 0.8506781750924785,
+          "retained": 0.8897761970271449,
+          "smd": -0.116542056927775
+        },
+        {
+          "variable": "employment_status",
+          "level": "Full-time, at least 35 hours/week",
+          "dropped": 0.3864364981504316,
+          "retained": 0.3369794987081837,
+          "smd": 0.10306587820953053
+        },
+        {
+          "variable": "mental_health",
+          "level": "Excellent",
+          "dropped": 0.28606658446362515,
+          "retained": 0.2446733550313727,
+          "smd": 0.09385269214023383
+        },
+        {
+          "variable": "emotional_problems_7d",
+          "level": "Never",
+          "dropped": 0.35080147965474723,
+          "retained": 0.3077206992584639,
+          "smd": 0.09176842934099341
+        },
+        {
+          "variable": "sex_recorded",
+          "level": "Male",
+          "dropped": 0.5204685573366215,
+          "retained": 0.47740160386538266,
+          "smd": 0.0862140931077126
+        },
+        {
+          "variable": "sex_recorded",
+          "level": "Female",
+          "dropped": 0.4779284833538841,
+          "retained": 0.5209207126799316,
+          "smd": -0.08606408997767478
+        },
+        {
+          "variable": "age_band",
+          "level": "25–34",
+          "dropped": 0.13329223181257707,
+          "retained": 0.11146528872932256,
+          "smd": 0.06663881537367052
+        },
+        {
+          "variable": "employment_status",
+          "level": "Not currently working for pay",
+          "dropped": 0.3379778051787916,
+          "retained": 0.36942589672180653,
+          "smd": -0.06581034412366588
+        },
+        {
+          "variable": "age_band",
+          "level": "45–54",
+          "dropped": 0.0562268803945746,
+          "retained": 0.07042915142770861,
+          "smd": -0.05833789662031652
+        },
+        {
+          "variable": "smokeless_tobacco_p30d",
+          "level": "No",
+          "dropped": 0.9549938347718866,
+          "retained": 0.9658759185316914,
+          "smd": -0.05584587280131276
+        },
+        {
+          "variable": "snus_p30d",
+          "level": "No",
+          "dropped": 0.9838471023427867,
+          "retained": 0.9900681139482602,
+          "smd": -0.05485249876615411
+        },
+        {
+          "variable": "employment_status",
+          "level": "Part-time, under 15 hours/week",
+          "dropped": 0.07706535141800247,
+          "retained": 0.09223903633862363,
+          "smd": -0.05453059630564397
+        },
+        {
+          "variable": "household_tobacco_any",
+          "level": "No",
+          "dropped": 0.6208384710234278,
+          "retained": 0.6469147401268329,
+          "smd": -0.054148754009191724
+        },
+        {
+          "variable": "mental_health",
+          "level": "Very good",
+          "dropped": 0.28581997533908754,
+          "retained": 0.3101030097641177,
+          "smd": -0.05311234818724998
+        },
+        {
+          "variable": "smokeless_tobacco_p30d",
+          "level": "Yes",
+          "dropped": 0.04093711467324291,
+          "retained": 0.03157400261718619,
+          "smd": 0.05010582607765463
+        },
+        {
+          "variable": "snus_p30d",
+          "level": "Yes",
+          "dropped": 0.013070283600493218,
+          "retained": 0.007985773244304264,
+          "smd": 0.04983203564073934
+        },
+        {
+          "variable": "age_band",
+          "level": "35–44",
+          "dropped": 0.06350184956843404,
+          "retained": 0.0758312921517968,
+          "smd": -0.04844391972827904
+        },
+        {
+          "variable": "emotional_problems_7d",
+          "level": "Rarely",
+          "dropped": 0.2824907521578298,
+          "retained": 0.30413045666543637,
+          "smd": -0.047544012731212046
+        },
+        {
+          "variable": "traditional_cigar_p30d",
+          "level": "Yes",
+          "dropped": 0.04919852034525277,
+          "retained": 0.03959332953058417,
+          "smd": 0.04664590607392855
+        },
+        {
+          "variable": "traditional_cigar_p30d",
+          "level": "No",
+          "dropped": 0.9453760789149198,
+          "retained": 0.9554407274435459,
+          "smd": -0.04637203322961352
+        },
+        {
+          "variable": "education_level",
+          "level": "Bachelor or advanced degree",
+          "dropped": 0.14944512946979038,
+          "retained": 0.16478206891923633,
+          "smd": -0.042154480051116446
+        },
+        {
+          "variable": "education_level",
+          "level": "High school graduate",
+          "dropped": 0.3459926017262639,
+          "retained": 0.32781934704559945,
+          "smd": 0.03845661634951678
+        },
+        {
+          "variable": "cigarillo_p30d",
+          "level": "No",
+          "dropped": 0.913193588162762,
+          "retained": 0.9234305271281414,
+          "smd": -0.03738280138776086
+        },
+        {
+          "variable": "alcohol_drinks_per_drinking_day",
+          "level": "median",
+          "dropped": 2.0,
+          "retained": 2.0,
+          "smd": 0.037159191307339544
+        },
+        {
+          "variable": "education_level",
+          "level": "Less than high school",
+          "dropped": 0.15228113440197288,
+          "retained": 0.16575512532295406,
+          "smd": -0.036851343274128506
+        },
+        {
+          "variable": "age_band",
+          "level": "55–64",
+          "dropped": 0.04833538840937115,
+          "retained": 0.056470825084723016,
+          "smd": -0.03651429378787436
+        },
+        {
+          "variable": "home_combustible_smoking_rules",
+          "level": "Not allowed anywhere or at any time",
+          "dropped": 0.8236744759556104,
+          "retained": 0.8371304902191055,
+          "smd": -0.03586180790395493
+        },
+        {
+          "variable": "filtered_cigar_p30d",
+          "level": "No",
+          "dropped": 0.9625154130702837,
+          "retained": 0.968996409757407,
+          "smd": -0.035643821935925045
+        },
+        {
+          "variable": "emotional_problems_7d",
+          "level": "Often",
+          "dropped": 0.0812577065351418,
+          "retained": 0.09096399691306244,
+          "smd": -0.034605296706368686
+        },
+        {
+          "variable": "education_level",
+          "level": "GED",
+          "dropped": 0.036744759556103575,
+          "retained": 0.03053383887528101,
+          "smd": 0.03445302128345621
+        },
+        {
+          "variable": "emotional_problems_7d",
+          "level": "Sometimes",
+          "dropped": 0.23551171393341552,
+          "retained": 0.2490688856826494,
+          "smd": -0.03164492107111778
+        },
+        {
+          "variable": "mental_health",
+          "level": "Good",
+          "dropped": 0.25117139334155364,
+          "retained": 0.26369828540750934,
+          "smd": -0.028654112289048756
+        },
+        {
+          "variable": "cigarillo_p30d",
+          "level": "Yes",
+          "dropped": 0.07040690505548705,
+          "retained": 0.06351709559440324,
+          "smd": 0.027566687707687488
+        },
+        {
+          "variable": "hookah_p30d",
+          "level": "No",
+          "dropped": 0.9438964241676943,
+          "retained": 0.9498372647048955,
+          "smd": -0.026488582765620997
+        },
+        {
+          "variable": "home_combustible_smoking_rules",
+          "level": "Allowed anywhere and at any time",
+          "dropped": 0.06510480887792848,
+          "retained": 0.05875247458309566,
+          "smd": 0.026357689697913984
+        },
+        {
+          "variable": "filtered_cigar_p30d",
+          "level": "Yes",
+          "dropped": 0.02157829839704069,
+          "retained": 0.017951212965137738,
+          "smd": 0.026060561517081582
+        },
+        {
+          "variable": "alcohol_days_30d",
+          "level": "median",
+          "dropped": 4.0,
+          "retained": 4.0,
+          "smd": -0.025234736520634283
+        },
+        {
+          "variable": "mental_health",
+          "level": "Fair",
+          "dropped": 0.1319358816276202,
+          "retained": 0.14048921249538637,
+          "smd": -0.024937736246200604
+        },
+        {
+          "variable": "hookah_p30d",
+          "level": "Yes",
+          "dropped": 0.05437731196054254,
+          "retained": 0.04939100090594906,
+          "smd": 0.022483231127260517
+        },
+        {
+          "variable": "home_combustible_smoking_rules",
+          "level": "Allowed in some places or at some times",
+          "dropped": 0.1061652281134402,
+          "retained": 0.09998993389927188,
+          "smd": 0.020310494534647047
+        },
+        {
+          "variable": "age_band",
+          "level": "18–24",
+          "dropped": 0.6463625154130703,
+          "retained": 0.6366473173841559,
+          "smd": 0.020259668826969886
+        },
+        {
+          "variable": "age_band",
+          "level": "65+",
+          "dropped": 0.05166461159062885,
+          "retained": 0.04898835687682448,
+          "smd": 0.012241936471632655
+        },
+        {
+          "variable": "household_tobacco_any",
+          "level": "Yes",
+          "dropped": 0.2753390875462392,
+          "retained": 0.270576787571721,
+          "smd": 0.010690433573344513
+        },
+        {
+          "variable": "employment_status",
+          "level": "Part-time, 15–34 hours/week",
+          "dropped": 0.1907521578298397,
+          "retained": 0.19487971009629904,
+          "smd": -0.0104626277436406
+        },
+        {
+          "variable": "mental_health",
+          "level": "Poor",
+          "dropped": 0.041060419235511715,
+          "retained": 0.039190685501459585,
+          "smd": 0.009527236889990251
+        },
+        {
+          "variable": "emotional_problems_7d",
+          "level": "Very often",
+          "dropped": 0.04623921085080148,
+          "retained": 0.045834311982015236,
+          "smd": 0.001932095389863118
+        },
+        {
+          "variable": "education_level",
+          "level": "Some college or associate degree",
+          "dropped": 0.3054254007398274,
+          "retained": 0.30584169378921583,
+          "smd": -0.0009036584789782289
+        }
+      ]
+    },
+    "before_36_months": {
+      "rows": 23725,
+      "lost_before_horizon": 4350,
+      "lost_fraction": 0.1833508956796628,
+      "dropout_auc": 0.5703821727845755,
+      "differences": [
+        {
+          "variable": "age_band",
+          "level": "18–24",
+          "dropped": 0.6344827586206897,
+          "retained": 0.5776516129032258,
+          "smd": 0.11650661307526813
+        },
+        {
+          "variable": "education_level",
+          "level": "Bachelor or advanced degree",
+          "dropped": 0.16045977011494253,
+          "retained": 0.19132903225806452,
+          "smd": -0.08114578644758863
+        },
+        {
+          "variable": "age_band",
+          "level": "25–34",
+          "dropped": 0.10344827586206896,
+          "retained": 0.1257290322580645,
+          "smd": -0.06999263868142198
+        },
+        {
+          "variable": "age_band",
+          "level": "55–64",
+          "dropped": 0.052873563218390804,
+          "retained": 0.06895483870967742,
+          "smd": -0.06727506703479233
+        },
+        {
+          "variable": "education_level",
+          "level": "High school graduate",
+          "dropped": 0.331264367816092,
+          "retained": 0.3006967741935484,
+          "smd": 0.06578572356599871
+        },
+        {
+          "variable": "snus_p30d",
+          "level": "Yes",
+          "dropped": 0.014252873563218391,
+          "retained": 0.008,
+          "smd": 0.059638156195028505
+        },
+        {
+          "variable": "smokeless_tobacco_p30d",
+          "level": "Yes",
+          "dropped": 0.04666666666666667,
+          "retained": 0.035045161290322584,
+          "smd": 0.058732728777442296
+        },
+        {
+          "variable": "emotional_problems_7d",
+          "level": "Never",
+          "dropped": 0.3409195402298851,
+          "retained": 0.3134967741935484,
+          "smd": 0.058471517032591576
+        },
+        {
+          "variable": "alcohol_drinks_per_drinking_day",
+          "level": "median",
+          "dropped": 2.0,
+          "retained": 2.0,
+          "smd": 0.05708517330923114
+        },
+        {
+          "variable": "smokeless_tobacco_p30d",
+          "level": "No",
+          "dropped": 0.9505747126436782,
+          "retained": 0.9617548387096774,
+          "smd": -0.05462993306629912
+        },
+        {
+          "variable": "sex_recorded",
+          "level": "Female",
+          "dropped": 0.5011494252873563,
+          "retained": 0.5274322580645161,
+          "smd": -0.052605337044415564
+        },
+        {
+          "variable": "sex_recorded",
+          "level": "Male",
+          "dropped": 0.4974712643678161,
+          "retained": 0.4712258064516129,
+          "smd": 0.05253476644844715
+        },
+        {
+          "variable": "snus_p30d",
+          "level": "No",
+          "dropped": 0.9839080459770115,
+          "retained": 0.9896258064516129,
+          "smd": -0.05005232518342671
+        },
+        {
+          "variable": "age_band",
+          "level": "35–44",
+          "dropped": 0.07701149425287357,
+          "retained": 0.08944516129032258,
+          "smd": -0.04502389632944515
+        },
+        {
+          "variable": "age_band",
+          "level": "45–54",
+          "dropped": 0.07333333333333333,
+          "retained": 0.08381935483870968,
+          "smd": -0.03897782636225006
+        },
+        {
+          "variable": "mental_health",
+          "level": "Excellent",
+          "dropped": 0.26597701149425285,
+          "retained": 0.24898064516129031,
+          "smd": 0.038878808133647365
+        },
+        {
+          "variable": "employment_status",
+          "level": "Part-time, under 15 hours/week",
+          "dropped": 0.08206896551724138,
+          "retained": 0.09171612903225806,
+          "smd": -0.03425398623116025
+        },
+        {
+          "variable": "emotional_problems_7d",
+          "level": "Sometimes",
+          "dropped": 0.23333333333333334,
+          "retained": 0.24655483870967743,
+          "smd": -0.03096386400690337
+        },
+        {
+          "variable": "household_tobacco_any",
+          "level": "No",
+          "dropped": 0.6262068965517241,
+          "retained": 0.6398967741935484,
+          "smd": -0.02840673843586127
+        },
+        {
+          "variable": "employment_status",
+          "level": "Full-time, at least 35 hours/week",
+          "dropped": 0.3604597701149425,
+          "retained": 0.346941935483871,
+          "smd": 0.028275850943325614
+        },
+        {
+          "variable": "education_level",
+          "level": "Less than high school",
+          "dropped": 0.167816091954023,
+          "retained": 0.1584,
+          "smd": 0.025487871319871652
+        },
+        {
+          "variable": "household_tobacco_any",
+          "level": "Yes",
+          "dropped": 0.28781609195402297,
+          "retained": 0.27716129032258063,
+          "smd": 0.0236679622514431
+        },
+        {
+          "variable": "emotional_problems_7d",
+          "level": "Rarely",
+          "dropped": 0.3022988505747126,
+          "retained": 0.3126193548387097,
+          "smd": -0.022367203282042843
+        },
+        {
+          "variable": "alcohol_days_30d",
+          "level": "median",
+          "dropped": 4.0,
+          "retained": 4.0,
+          "smd": -0.02164673055994051
+        },
+        {
+          "variable": "age_band",
+          "level": "65+",
+          "dropped": 0.058850574712643676,
+          "retained": 0.05424516129032258,
+          "smd": 0.019939862202689465
+        },
+        {
+          "variable": "education_level",
+          "level": "GED",
+          "dropped": 0.03126436781609195,
+          "retained": 0.03458064516129032,
+          "smd": -0.018586281588759666
+        },
+        {
+          "variable": "hookah_p30d",
+          "level": "No",
+          "dropped": 0.9381609195402298,
+          "retained": 0.9425032258064516,
+          "smd": -0.018332749115714985
+        },
+        {
+          "variable": "mental_health",
+          "level": "Poor",
+          "dropped": 0.03310344827586207,
+          "retained": 0.03638709677419355,
+          "smd": -0.017931031985128607
+        },
+        {
+          "variable": "hookah_p30d",
+          "level": "Yes",
+          "dropped": 0.060689655172413794,
+          "retained": 0.05672258064516129,
+          "smd": 0.01687646648589388
+        },
+        {
+          "variable": "education_level",
+          "level": "Some college or associate degree",
+          "dropped": 0.3018390804597701,
+          "retained": 0.3093677419354839,
+          "smd": -0.01634366236415692
+        },
+        {
+          "variable": "mental_health",
+          "level": "Very good",
+          "dropped": 0.312183908045977,
+          "retained": 0.3192774193548387,
+          "smd": -0.015261667547564249
+        },
+        {
+          "variable": "mental_health",
+          "level": "Fair",
+          "dropped": 0.12528735632183907,
+          "retained": 0.13001290322580644,
+          "smd": -0.0141614258975742
+        },
+        {
+          "variable": "home_combustible_smoking_rules",
+          "level": "Allowed in some places or at some times",
+          "dropped": 0.10505747126436782,
+          "retained": 0.10095483870967742,
+          "smd": 0.013497277963146868
+        },
+        {
+          "variable": "employment_status",
+          "level": "Part-time, 15–34 hours/week",
+          "dropped": 0.18160919540229886,
+          "retained": 0.18683870967741936,
+          "smd": -0.013490023587456244
+        },
+        {
+          "variable": "electronic_nicotine_p30d",
+          "level": "No",
+          "dropped": 0.8951724137931034,
+          "retained": 0.8992,
+          "smd": -0.013261339903670455
+        },
+        {
+          "variable": "traditional_cigar_p30d",
+          "level": "Yes",
+          "dropped": 0.04183908045977011,
+          "retained": 0.04443870967741936,
+          "smd": -0.012795620121174684
+        },
+        {
+          "variable": "home_combustible_smoking_rules",
+          "level": "Not allowed anywhere or at any time",
+          "dropped": 0.8275862068965517,
+          "retained": 0.832,
+          "smd": -0.011744809390704151
+        },
+        {
+          "variable": "filtered_cigar_p30d",
+          "level": "No",
+          "dropped": 0.9648275862068966,
+          "retained": 0.9628903225806451,
+          "smd": 0.010379763857750784
+        },
+        {
+          "variable": "electronic_nicotine_p30d",
+          "level": "Yes",
+          "dropped": 0.10137931034482758,
+          "retained": 0.09847741935483871,
+          "smd": 0.009676164622526549
+        },
+        {
+          "variable": "filtered_cigar_p30d",
+          "level": "Yes",
+          "dropped": 0.01954022988505747,
+          "retained": 0.020851612903225805,
+          "smd": -0.009322509102949612
+        },
+        {
+          "variable": "emotional_problems_7d",
+          "level": "Often",
+          "dropped": 0.08045977011494253,
+          "retained": 0.08278709677419355,
+          "smd": -0.008500479817038243
+        },
+        {
+          "variable": "emotional_problems_7d",
+          "level": "Very often",
+          "dropped": 0.04045977011494253,
+          "retained": 0.042012903225806454,
+          "smd": -0.007811171429484523
+        },
+        {
+          "variable": "mental_health",
+          "level": "Good",
+          "dropped": 0.26068965517241377,
+          "retained": 0.2632258064516129,
+          "smd": -0.005767939995667761
+        },
+        {
+          "variable": "traditional_cigar_p30d",
+          "level": "No",
+          "dropped": 0.9508045977011494,
+          "retained": 0.9497806451612903,
+          "smd": 0.0047113126303831845
+        },
+        {
+          "variable": "cigarillo_p30d",
+          "level": "Yes",
+          "dropped": 0.07264367816091954,
+          "retained": 0.07174193548387096,
+          "smd": 0.0034842351033415905
+        },
+        {
+          "variable": "employment_status",
+          "level": "Not currently working for pay",
+          "dropped": 0.3680459770114943,
+          "retained": 0.3671741935483871,
+          "smd": 0.001808100755508019
+        },
+        {
+          "variable": "home_combustible_smoking_rules",
+          "level": "Allowed anywhere and at any time",
+          "dropped": 0.06298850574712643,
+          "retained": 0.06255483870967742,
+          "smd": 0.0017879362684759628
+        },
+        {
+          "variable": "cigarillo_p30d",
+          "level": "No",
+          "dropped": 0.9117241379310345,
+          "retained": 0.9120516129032258,
+          "smd": -0.0011552863155870597
+        }
+      ]
+    }
+  }
+}

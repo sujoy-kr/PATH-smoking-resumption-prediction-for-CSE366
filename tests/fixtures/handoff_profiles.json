@@ -56,99 +56,99 @@
         "No"
       ],
       "expected": {
-        "probability": 0.4665030256962296,
+        "probability": 0.4244652863305375,
         "curve": [
           {
             "months": 12,
-            "probability": 0.28423441924066734,
-            "low": 0.23551107153667192,
-            "high": 0.3534529777983803
+            "probability": 0.2605161139548616,
+            "low": 0.20757460614317796,
+            "high": 0.3236113100326897
           },
           {
             "months": 18,
-            "probability": 0.3445042251036999,
-            "low": 0.28743445879296625,
-            "high": 0.4260151600312466
+            "probability": 0.3154884462062332,
+            "low": 0.2551633044407521,
+            "high": 0.3902751713163744
           },
           {
             "months": 24,
-            "probability": 0.39946026232291665,
-            "low": 0.33502446589693285,
-            "high": 0.49008601761560316
+            "probability": 0.36623221301676834,
+            "low": 0.2987289054193315,
+            "high": 0.45187213585936936
           },
           {
             "months": 36,
-            "probability": 0.4665030256962296,
-            "low": 0.39178485226721366,
-            "high": 0.5658187045537877
+            "probability": 0.4244652863305375,
+            "low": 0.34834280743905643,
+            "high": 0.5179049897642792
           },
           {
             "months": 48,
-            "probability": 0.5167807310317886,
-            "low": 0.43805420989020455,
-            "high": 0.6199625499177966
+            "probability": 0.4597102335234163,
+            "low": 0.37625362233892523,
+            "high": 0.5579113576066455
           },
           {
             "months": 60,
-            "probability": 0.5467101105884346,
-            "low": 0.46679034025968325,
-            "high": 0.651206966807887
+            "probability": 0.47660737631699346,
+            "low": 0.3917616237998647,
+            "high": 0.5765578495957739
           }
         ],
         "risk_level": "Higher",
         "provided": 12,
         "estimate_mode": "assessment",
-        "conditional_median_months": 11.445568820689537,
+        "conditional_median_months": 10.805909154397614,
         "factors": [
           {
             "feature": "recency",
-            "contribution": 0.10652284671572165
+            "contribution": 0.09381173684417773
           },
           {
             "feature": "home_rules",
-            "contribution": 0.0433836197328026
-          },
-          {
-            "feature": "smoking_history",
-            "contribution": 0.01912654742006374
+            "contribution": 0.03855112001898964
           },
           {
             "feature": "education",
-            "contribution": 0.017371432802553807
+            "contribution": 0.02368857765816933
+          },
+          {
+            "feature": "smoking_history",
+            "contribution": 0.02221248218232073
           },
           {
             "feature": "age",
-            "contribution": 0.01737026224729106
+            "contribution": 0.021003239132886292
           },
           {
             "feature": "employment",
-            "contribution": -0.013244420378551305
-          },
-          {
-            "feature": "social",
-            "contribution": 0.009681308790242418
-          },
-          {
-            "feature": "household",
-            "contribution": -0.00644667040611302
+            "contribution": -0.013375179167143186
           },
           {
             "feature": "ecig",
-            "contribution": -0.0035323643700242257
+            "contribution": -0.007976360800901763
           },
           {
-            "feature": "emotional",
-            "contribution": 0.0025857633808174393
+            "feature": "social",
+            "contribution": 0.007865433882001397
+          },
+          {
+            "feature": "household",
+            "contribution": -0.006746489734642647
           },
           {
             "feature": "mental_health",
-            "contribution": 0.0015176862423824896
+            "contribution": -0.0027062674865342873
+          },
+          {
+            "feature": "emotional",
+            "contribution": 0.0021275309043750196
           }
         ],
         "population": "former",
         "probability_interval": [
-          0.39178485226721366,
-          0.5658187045537877
+          0.34834280743905643,
+          0.5179049897642791
         ]
       }
     },
@@ -207,99 +207,99 @@
         "No"
       ],
       "expected": {
-        "probability": 0.13073056397741578,
+        "probability": 0.11066503921278342,
         "curve": [
           {
             "months": 12,
-            "probability": 0.07206039525649945,
-            "low": 0.05194794788805008,
-            "high": 0.09804185182756113
+            "probability": 0.06229061340243051,
+            "low": 0.04521704188504923,
+            "high": 0.08764868377557782
           },
           {
             "months": 18,
-            "probability": 0.09002385683370721,
-            "low": 0.06482687948699588,
-            "high": 0.12051306411540962
+            "probability": 0.07744911942210364,
+            "low": 0.05612197122995871,
+            "high": 0.10798307719023516
           },
           {
             "months": 24,
-            "probability": 0.10762252364035745,
-            "low": 0.07786711437025205,
-            "high": 0.14187640603002766
+            "probability": 0.09235383070391866,
+            "low": 0.06717871196662813,
+            "high": 0.12715116760725423
           },
           {
             "months": 36,
-            "probability": 0.13073056397741578,
-            "low": 0.09572304551607833,
-            "high": 0.17107595789113747
+            "probability": 0.11066503921278342,
+            "low": 0.08153757194455481,
+            "high": 0.15129687671617292
           },
           {
             "months": 48,
-            "probability": 0.14948082764242518,
-            "low": 0.11072415180872394,
-            "high": 0.19595543782797248
+            "probability": 0.12252964604442335,
+            "low": 0.08948324771112523,
+            "high": 0.16663930815864034
           },
           {
             "months": 60,
-            "probability": 0.16144512568443528,
-            "low": 0.12012947271495712,
-            "high": 0.21043372015406414
+            "probability": 0.1283538359563646,
+            "low": 0.09393149779137284,
+            "high": 0.17445399654775018
           }
         ],
         "risk_level": "Lower",
         "provided": 12,
         "estimate_mode": "assessment",
-        "conditional_median_months": 14.877892270265306,
+        "conditional_median_months": 12.741134829178328,
         "factors": [
           {
             "feature": "recency",
-            "contribution": -0.17908829365833917
+            "contribution": -0.1729484705916685
           },
           {
             "feature": "home_rules",
-            "contribution": 0.026993450621534562
-          },
-          {
-            "feature": "age",
-            "contribution": -0.013720405263935549
-          },
-          {
-            "feature": "smoking_history",
-            "contribution": 0.011995630776573594
+            "contribution": 0.02319017294484768
           },
           {
             "feature": "education",
-            "contribution": 0.010670189379895563
+            "contribution": 0.01417697784635023
+          },
+          {
+            "feature": "smoking_history",
+            "contribution": 0.013547993685231777
+          },
+          {
+            "feature": "age",
+            "contribution": -0.013335443335126231
           },
           {
             "feature": "employment",
-            "contribution": -0.008159822758080566
-          },
-          {
-            "feature": "social",
-            "contribution": 0.0060674294761262505
+            "contribution": -0.007907423597037716
           },
           {
             "feature": "mental_health",
-            "contribution": 0.005792795195984466
+            "contribution": 0.005090181395028608
+          },
+          {
+            "feature": "social",
+            "contribution": 0.0047154052531815874
           },
           {
             "feature": "household",
-            "contribution": -0.0040365795330635
+            "contribution": -0.0040631016765901055
           },
           {
             "feature": "emotional",
-            "contribution": 0.001632357932558134
+            "contribution": 0.0012828694799855394
           },
           {
             "feature": "ecig",
-            "contribution": 0.0004167982891195808
+            "contribution": 0.0009064149117410705
           }
         ],
         "population": "former",
         "probability_interval": [
-          0.09572304551607833,
-          0.17107595789113744
+          0.08153757194455481,
+          0.1512968767161729
         ]
       }
     },
@@ -358,99 +358,99 @@
         "Yes"
       ],
       "expected": {
-        "probability": 0.6473816792066599,
+        "probability": 0.6262155328757469,
         "curve": [
           {
             "months": 12,
-            "probability": 0.4247751679442376,
-            "low": 0.3678959356299078,
-            "high": 0.49720022148388904
+            "probability": 0.41449850928028575,
+            "low": 0.35940697054526943,
+            "high": 0.4912859957349343
           },
           {
             "months": 18,
-            "probability": 0.503097605808781,
-            "low": 0.4399101277958469,
-            "high": 0.584251678768697
+            "probability": 0.49020726993197883,
+            "low": 0.43257041985216294,
+            "high": 0.5766055927662713
           },
           {
             "months": 24,
-            "probability": 0.5702749434263136,
-            "low": 0.5030785028120508,
-            "high": 0.6558116225940999
+            "probability": 0.5557968418559425,
+            "low": 0.49617153389677116,
+            "high": 0.6472264138485098
           },
           {
             "months": 36,
-            "probability": 0.6473816792066599,
-            "low": 0.5787161489166617,
-            "high": 0.7315950427920632
+            "probability": 0.6262155328757469,
+            "low": 0.5626506902575754,
+            "high": 0.7157228137026987
           },
           {
             "months": 48,
-            "probability": 0.7011670891235139,
-            "low": 0.6349064678308222,
-            "high": 0.7841843100080614
+            "probability": 0.6659567283892522,
+            "low": 0.5962248285201744,
+            "high": 0.755242198075703
           },
           {
             "months": 60,
-            "probability": 0.7312240375788374,
-            "low": 0.6655877786218014,
-            "high": 0.8107879542117225
+            "probability": 0.6845712558799794,
+            "low": 0.6151285755631108,
+            "high": 0.7728666713543169
           }
         ],
         "risk_level": "Higher",
         "provided": 12,
         "estimate_mode": "assessment",
-        "conditional_median_months": 9.799076944164984,
+        "conditional_median_months": 9.330829697719054,
         "factors": [
           {
             "feature": "recency",
-            "contribution": 0.26257955052769444
+            "contribution": 0.25648953593730245
           },
           {
             "feature": "home_rules",
-            "contribution": 0.04711387785432103
-          },
-          {
-            "feature": "smoking_history",
-            "contribution": 0.021158785785254205
-          },
-          {
-            "feature": "age",
-            "contribution": 0.01969034015485085
+            "contribution": 0.043496664284437124
           },
           {
             "feature": "education",
-            "contribution": 0.019550173844927903
+            "contribution": 0.027508673343332474
+          },
+          {
+            "feature": "smoking_history",
+            "contribution": 0.025301264500776507
+          },
+          {
+            "feature": "age",
+            "contribution": 0.02458652917898496
           },
           {
             "feature": "employment",
-            "contribution": -0.014098569623178382
+            "contribution": -0.014777619534129465
           },
           {
             "feature": "mental_health",
-            "contribution": 0.012137572166271345
+            "contribution": 0.01216007897546561
           },
           {
             "feature": "social",
-            "contribution": 0.010429699483781484
+            "contribution": 0.008807559752498943
           },
           {
             "feature": "household",
-            "contribution": -0.006855722159750659
+            "contribution": -0.0074557095272950145
           },
           {
             "feature": "emotional",
-            "contribution": 0.0027799759734313126
+            "contribution": 0.0023779746513892617
           },
           {
             "feature": "ecig",
-            "contribution": 0.0007289816800141325
+            "contribution": 0.001711118416144454
           }
         ],
         "population": "former",
         "probability_interval": [
-          0.5787161489166617,
-          0.7315950427920632
+          0.5626506902575754,
+          0.7157228137026987
         ]
       }
     },
@@ -505,103 +505,103 @@
         "Yes"
       ],
       "expected": {
-        "probability": 0.22216755059694884,
+        "probability": 0.20068575214766177,
         "curve": [
           {
             "months": 12,
-            "probability": 0.09528807505919229,
-            "low": 0.07972018735481576,
-            "high": 0.11167267344893461
+            "probability": 0.08570533277216451,
+            "low": 0.07219788732040411,
+            "high": 0.1018800307811423
           },
           {
             "months": 18,
-            "probability": 0.13177208969842008,
-            "low": 0.1113094193680016,
-            "high": 0.1539453955265015
+            "probability": 0.11840482397827666,
+            "low": 0.09956503265945835,
+            "high": 0.139512779606016
           },
           {
             "months": 24,
-            "probability": 0.16677228116454582,
-            "low": 0.14076685212101844,
-            "high": 0.194295659115859
+            "probability": 0.14991512908317853,
+            "low": 0.12603824684466172,
+            "high": 0.17621562240379496
           },
           {
             "months": 36,
-            "probability": 0.22216755059694884,
-            "low": 0.18792926021269718,
-            "high": 0.25506717471985935
+            "probability": 0.20068575214766182,
+            "low": 0.1698964902780321,
+            "high": 0.23383675650271435
           },
           {
             "months": 48,
-            "probability": 0.2641892994943129,
-            "low": 0.2241761674573799,
-            "high": 0.30562566074346337
+            "probability": 0.2382176642124207,
+            "low": 0.2015302630534356,
+            "high": 0.27901428823395
           },
           {
             "months": 60,
-            "probability": 0.31305072736230305,
-            "low": 0.2669767215874984,
-            "high": 0.3596542520187757
+            "probability": 0.286896457860593,
+            "low": 0.2449197579971706,
+            "high": 0.33320957992615613
           }
         ],
         "risk_level": "Moderate",
         "provided": 14,
         "estimate_mode": "assessment",
-        "conditional_median_months": 22.21746248151438,
+        "conditional_median_months": 22.750361155768516,
         "factors": [
           {
             "feature": "dependence",
-            "contribution": -0.028149759403289776
+            "contribution": -0.0268266892965092
           },
           {
             "feature": "quit_behaviour",
-            "contribution": 0.025289278099720564
-          },
-          {
-            "feature": "ecig",
-            "contribution": 0.02198037899632586
+            "contribution": 0.02400635717812227
           },
           {
             "feature": "home_rules",
-            "contribution": -0.021496901612589624
+            "contribution": -0.022616791079945752
           },
           {
-            "feature": "age",
-            "contribution": -0.018299378626020837
+            "feature": "ecig",
+            "contribution": 0.021934013264794994
           },
           {
             "feature": "employment",
-            "contribution": 0.016619332855848996
+            "contribution": 0.016075888114005052
+          },
+          {
+            "feature": "age",
+            "contribution": -0.01472687411614935
           },
           {
             "feature": "smoking_duration",
-            "contribution": -0.014174099393787701
+            "contribution": -0.013510556199282656
           },
           {
             "feature": "education",
-            "contribution": -0.013287199313977063
+            "contribution": -0.011410622097147608
           },
           {
             "feature": "mental_health",
-            "contribution": -0.011325739909540299
+            "contribution": -0.011206325764812045
           },
           {
             "feature": "household",
-            "contribution": -0.00878598572240292
+            "contribution": -0.009467032127584738
           },
           {
             "feature": "addiction",
-            "contribution": -0.004254282324279859
+            "contribution": -0.003238592770312387
           },
           {
             "feature": "emotional",
-            "contribution": -0.0013407410497419208
+            "contribution": -0.0018884511378117125
           }
         ],
         "population": "current",
         "probability_interval": [
-          0.1879292602126972,
-          0.25506717471985935
+          0.16989649027803208,
+          0.23383675650271432
         ]
       }
     },
@@ -656,103 +656,103 @@
         "No"
       ],
       "expected": {
-        "probability": 0.429987793672469,
+        "probability": 0.3914270808041703,
         "curve": [
           {
             "months": 12,
-            "probability": 0.20076821258639915,
-            "low": 0.17166004041828184,
-            "high": 0.23333249817223153
+            "probability": 0.18035965718537272,
+            "low": 0.15185532192795467,
+            "high": 0.2148574901717534
           },
           {
             "months": 18,
-            "probability": 0.2711394093884787,
-            "low": 0.23453505620547552,
-            "high": 0.30952839067632126
+            "probability": 0.24400819631372314,
+            "low": 0.2059533483370182,
+            "high": 0.28589111924926436
           },
           {
             "months": 24,
-            "probability": 0.3352648791450968,
-            "low": 0.2915227447450749,
-            "high": 0.3796246919369693
+            "probability": 0.30263694359548865,
+            "low": 0.2562230987715472,
+            "high": 0.35056609537694666
           },
           {
             "months": 36,
-            "probability": 0.429987793672469,
-            "low": 0.3799759393005123,
-            "high": 0.4842407385029009
+            "probability": 0.3914270808041703,
+            "low": 0.33488659975340307,
+            "high": 0.4525738736597579
           },
           {
             "months": 48,
-            "probability": 0.49627657951588033,
-            "low": 0.43879993742728046,
-            "high": 0.5538694560021614
+            "probability": 0.4526386517545019,
+            "low": 0.38962790032613714,
+            "high": 0.5148157773499055
           },
           {
             "months": 60,
-            "probability": 0.567995973120643,
-            "low": 0.5075719458612423,
-            "high": 0.6278410982910092
+            "probability": 0.5271115031362038,
+            "low": 0.46281742193484987,
+            "high": 0.5956885738876682
           }
         ],
         "risk_level": "Higher",
         "provided": 14,
         "estimate_mode": "assessment",
-        "conditional_median_months": 19.159275348757348,
+        "conditional_median_months": 19.94624878692691,
         "factors": [
           {
             "feature": "dependence",
-            "contribution": 0.12918217985915004
+            "contribution": 0.1188701191840854
           },
           {
             "feature": "addiction",
-            "contribution": 0.06116597847482197
+            "contribution": 0.056194265615192585
           },
           {
             "feature": "quit_behaviour",
-            "contribution": 0.0327560561915787
+            "contribution": 0.031500118258851954
           },
           {
             "feature": "home_rules",
-            "contribution": -0.027334769373972365
-          },
-          {
-            "feature": "age",
-            "contribution": -0.0230813037888664
+            "contribution": -0.02923235716426005
           },
           {
             "feature": "employment",
-            "contribution": 0.021589875940079255
+            "contribution": 0.021211805672520463
+          },
+          {
+            "feature": "age",
+            "contribution": -0.01883568043398472
           },
           {
             "feature": "smoking_duration",
-            "contribution": -0.017122794014689746
-          },
-          {
-            "feature": "education",
-            "contribution": -0.016440571406891865
+            "contribution": -0.01661280140111306
           },
           {
             "feature": "household",
-            "contribution": 0.016410011273351687
+            "contribution": 0.016567430685528097
           },
           {
             "feature": "mental_health",
-            "contribution": -0.01454386645046032
+            "contribution": -0.014611659364092108
+          },
+          {
+            "feature": "education",
+            "contribution": -0.014324255776252013
           },
           {
             "feature": "ecig",
-            "contribution": -0.010310955993728192
+            "contribution": -0.01044888612904098
           },
           {
             "feature": "emotional",
-            "contribution": -0.0016746950385871505
+            "contribution": -0.002412446523560261
           }
         ],
         "population": "current",
         "probability_interval": [
-          0.3799759393005123,
-          0.48424073850290084
+          0.33488659975340307,
+          0.4525738736597579
         ]
       }
     },
@@ -807,99 +807,99 @@
         "No"
       ],
       "expected": {
-        "probability": 0.09236642158613018,
+        "probability": 0.09507891448401375,
         "curve": [
           {
             "months": 12,
-            "probability": 0.045759711038023336,
-            "low": 0.03368335824547939,
-            "high": 0.06349819208007038
+            "probability": 0.048938097933061746,
+            "low": 0.034751919990465646,
+            "high": 0.06713177546524345
           },
           {
             "months": 18,
-            "probability": 0.057576211584488377,
-            "low": 0.04276592954998915,
-            "high": 0.0747462214467653
+            "probability": 0.060747096127900496,
+            "low": 0.04476008442811869,
+            "high": 0.07909400392254583
           },
           {
             "months": 24,
-            "probability": 0.069163786822104,
-            "low": 0.053408503108359644,
-            "high": 0.09045283057669161
+            "probability": 0.07233254698419363,
+            "low": 0.055878194882866036,
+            "high": 0.0940983332254046
           },
           {
             "months": 36,
-            "probability": 0.09236642158613018,
-            "low": 0.07282305519076304,
-            "high": 0.11972535711429082
+            "probability": 0.09507891448401376,
+            "low": 0.07315357284141623,
+            "high": 0.12355356949542622
           },
           {
             "months": 48,
-            "probability": 0.10624900143669853,
-            "low": 0.08537527434326764,
-            "high": 0.13775315244806352
+            "probability": 0.10724911398580632,
+            "low": 0.08410349569355605,
+            "high": 0.13944624905749434
           },
           {
             "months": 60,
-            "probability": 0.12297621554231047,
-            "low": 0.10053753503895398,
-            "high": 0.16105089767840924
+            "probability": 0.11731738641171116,
+            "low": 0.09317724816090923,
+            "high": 0.15110430081243853
           }
         ],
         "risk_level": "Higher",
         "provided": 17,
         "estimate_mode": "assessment",
-        "conditional_median_months": 20.012474941922427,
+        "conditional_median_months": 16.930526253511417,
         "factors": [
           {
             "feature": "ecig",
-            "contribution": 0.04601935156711487
+            "contribution": 0.04705326575429909
           },
           {
             "feature": "home_rules",
-            "contribution": 0.025136157580432254
+            "contribution": 0.025891451377226354
           },
           {
             "feature": "household",
-            "contribution": -0.01250918430651719
+            "contribution": -0.012851416134293385
           },
           {
             "feature": "age",
-            "contribution": -0.010953093593650758
+            "contribution": -0.011499655189654514
           },
           {
             "feature": "sex",
-            "contribution": -0.008705320242109798
+            "contribution": -0.009091614471441892
           },
           {
             "feature": "education",
-            "contribution": 0.0066392551122659675
+            "contribution": 0.007029682951857
           },
           {
             "feature": "employment",
-            "contribution": -0.004052056991032813
+            "contribution": -0.004413106328275872
           },
           {
             "feature": "mental_health",
-            "contribution": 0.0029259674747231412
+            "contribution": 0.0028529910620428765
           },
           {
             "feature": "other_tobacco",
-            "contribution": -0.0025783318284251363
-          },
-          {
-            "feature": "emotional",
-            "contribution": -0.0008476789422559137
+            "contribution": -0.002649789298929249
           },
           {
             "feature": "alcohol",
-            "contribution": -0.0008445513570085059
+            "contribution": -0.0006606332620208114
+          },
+          {
+            "feature": "emotional",
+            "contribution": -0.0003452466732983149
           }
         ],
         "population": "never",
         "probability_interval": [
-          0.07282305519076304,
-          0.11972535711429082
+          0.07315357284141623,
+          0.12355356949542622
         ]
       }
     },

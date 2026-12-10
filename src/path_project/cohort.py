@@ -23,7 +23,8 @@ def fingerprint(path):
 
 
 def json_write(path, value):
-    Path(path).write_text(json.dumps(value, indent=2, ensure_ascii=False, allow_nan=False) + '\n')
+    Path(path).write_text(json.dumps(value, indent=2, ensure_ascii=False, allow_nan=False) + '\n',
+                          encoding='utf-8', newline='\n')
 
 
 def load_contract(root):

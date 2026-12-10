@@ -1,0 +1,619 @@
+{
+  "former": {
+    "overall": {
+      "ipcw_roc_auc": 0.8399002507995552,
+      "ipcw_brier": 0.11961270746718078,
+      "mean_predicted_risk": 0.2379436414848323,
+      "observed_risk_lower": 0.19404406438158822,
+      "observed_risk_upper": 0.23285195800857617,
+      "ipcw_roc_auc_95": [
+        0.813699679447355,
+        0.8645232993001456
+      ],
+      "ipcw_brier_95": [
+        0.11155950987375153,
+        0.12927854768973174
+      ]
+    },
+    "subgroups": {
+      "sex_recorded: Male": {
+        "people": 713,
+        "ipcw_roc_auc": 0.8489549697272782,
+        "ipcw_brier": 0.10779249578060981,
+        "mean_predicted_risk": 0.22820142541780183,
+        "observed_risk_lower": 0.17453579925414883,
+        "observed_risk_upper": 0.20574598454477314,
+        "ipcw_roc_auc_95": [
+          0.8159144156436257,
+          0.8808073288155838
+        ],
+        "ipcw_brier_95": [
+          0.09655038521002457,
+          0.1209217787859694
+        ]
+      },
+      "sex_recorded: Female": {
+        "people": 588,
+        "ipcw_roc_auc": 0.829425912546371,
+        "ipcw_brier": 0.13413548616038654,
+        "mean_predicted_risk": 0.2499133127288437,
+        "observed_risk_lower": 0.21787430984614928,
+        "observed_risk_upper": 0.265808885259713,
+        "ipcw_roc_auc_95": [
+          0.7896998148847818,
+          0.8608000892222205
+        ],
+        "ipcw_brier_95": [
+          0.12058385265690652,
+          0.14944757163402006
+        ]
+      },
+      "age_band: 18–24": {
+        "people": 219,
+        "ipcw_roc_auc": 0.639188860256384,
+        "ipcw_brier": 0.20797583173804954,
+        "mean_predicted_risk": 0.3953265256419462,
+        "observed_risk_lower": 0.45389221556886217,
+        "observed_risk_upper": 0.48854214647627814,
+        "ipcw_roc_auc_95": [
+          0.5485359825104301,
+          0.7041395781569931
+        ],
+        "ipcw_brier_95": [
+          0.18604885251527328,
+          0.23461236165567284
+        ]
+      },
+      "age_band: 25–34": {
+        "people": 309,
+        "ipcw_roc_auc": 0.7664166066428395,
+        "ipcw_brier": 0.15440019614730707,
+        "mean_predicted_risk": 0.2820838704753946,
+        "observed_risk_lower": 0.2129671031619291,
+        "observed_risk_upper": 0.27057216484857877,
+        "ipcw_roc_auc_95": [
+          0.6995522207326514,
+          0.8190427824508495
+        ],
+        "ipcw_brier_95": [
+          0.13505576319059323,
+          0.17613011430072742
+        ]
+      },
+      "age_band: 35–44": {
+        "people": 203,
+        "ipcw_roc_auc": 0.7886189195302206,
+        "ipcw_brier": 0.12348356331912809,
+        "mean_predicted_risk": 0.18124738414982092,
+        "observed_risk_lower": 0.11736413365623988,
+        "observed_risk_upper": 0.16320008994361213,
+        "ipcw_roc_auc_95": [
+          0.7110466059612814,
+          0.8612785213380618
+        ],
+        "ipcw_brier_95": [
+          0.0979034802483351,
+          0.14519839039951413
+        ]
+      },
+      "age_band: 45–54": {
+        "people": 208,
+        "ipcw_roc_auc": 0.8431316757498925,
+        "ipcw_brier": 0.09885705921066837,
+        "mean_predicted_risk": 0.12020516726348432,
+        "observed_risk_lower": 0.08139076284379865,
+        "observed_risk_upper": 0.08990671837333597,
+        "ipcw_roc_auc_95": [
+          0.7669058085682269,
+          0.9095158652183861
+        ],
+        "ipcw_brier_95": [
+          0.07769238537398425,
+          0.1266161218182826
+        ]
+      },
+      "age_band: 55–64": {
+        "people": 221,
+        "ipcw_roc_auc": 0.9289147355435323,
+        "ipcw_brier": 0.07039102118110874,
+        "mean_predicted_risk": 0.08577954729584158,
+        "observed_risk_lower": 0.013238227649156609,
+        "observed_risk_upper": 0.0315005263584095,
+        "ipcw_roc_auc_95": [
+          0.8788648184150546,
+          0.9653940978592324
+        ],
+        "ipcw_brier_95": [
+          0.054067197717518625,
+          0.08898337870955832
+        ]
+      },
+      "age_band: 65+": {
+        "people": 180,
+        "ipcw_roc_auc": 0.9587700006561989,
+        "ipcw_brier": 0.04855342118160144,
+        "mean_predicted_risk": 0.05141405049560463,
+        "observed_risk_lower": 0.033816425120772986,
+        "observed_risk_upper": 0.03429159737071352,
+        "ipcw_roc_auc_95": [
+          0.9232503455176949,
+          0.9846410475802339
+        ],
+        "ipcw_brier_95": [
+          0.03135480594191927,
+          0.06728712618880363
+        ]
+      },
+      "education_level: High school graduate": {
+        "people": 272,
+        "ipcw_roc_auc": 0.8468329916512125,
+        "ipcw_brier": 0.13192000588489405,
+        "mean_predicted_risk": 0.22085199253964743,
+        "observed_risk_lower": 0.1906373934005547,
+        "observed_risk_upper": 0.2372837924407431,
+        "ipcw_roc_auc_95": [
+          0.7926071157329397,
+          0.8900858516768124
+        ],
+        "ipcw_brier_95": [
+          0.11007845677020102,
+          0.15301895504778137
+        ]
+      },
+      "education_level: Some college or associate degree": {
+        "people": 507,
+        "ipcw_roc_auc": 0.8143089932263985,
+        "ipcw_brier": 0.12914250336008853,
+        "mean_predicted_risk": 0.2430860316137531,
+        "observed_risk_lower": 0.20659461281887626,
+        "observed_risk_upper": 0.24781630580410452,
+        "ipcw_roc_auc_95": [
+          0.7721618858148924,
+          0.8513473114536447
+        ],
+        "ipcw_brier_95": [
+          0.1160991107679314,
+          0.14511482111653007
+        ]
+      },
+      "education_level: Bachelor or advanced degree": {
+        "people": 334,
+        "ipcw_roc_auc": 0.8262967890167391,
+        "ipcw_brier": 0.07640668558775579,
+        "mean_predicted_risk": 0.13519080740436,
+        "observed_risk_lower": 0.0701976072052695,
+        "observed_risk_upper": 0.10041288191577205,
+        "ipcw_roc_auc_95": [
+          0.7642836600147848,
+          0.8829264455150115
+        ],
+        "ipcw_brier_95": [
+          0.059413277241936215,
+          0.09398334756205415
+        ]
+      }
+    }
+  },
+  "current": {
+    "overall": {
+      "ipcw_roc_auc": 0.7596523538757747,
+      "ipcw_brier": 0.13106095392795192,
+      "mean_predicted_risk": 0.27755297676677043,
+      "observed_risk_lower": 0.1900447547755754,
+      "observed_risk_upper": 0.26173604152064733,
+      "ipcw_roc_auc_95": [
+        0.7329459091714732,
+        0.7894131699289857
+      ],
+      "ipcw_brier_95": [
+        0.12335722394180962,
+        0.13972130603981942
+      ]
+    },
+    "subgroups": {
+      "sex_recorded: Male": {
+        "people": 1034,
+        "ipcw_roc_auc": 0.7556072472078292,
+        "ipcw_brier": 0.13901861501736013,
+        "mean_predicted_risk": 0.28781577191417507,
+        "observed_risk_lower": 0.21038914089780064,
+        "observed_risk_upper": 0.2757570727476763,
+        "ipcw_roc_auc_95": [
+          0.7200324479714996,
+          0.7882336577203664
+        ],
+        "ipcw_brier_95": [
+          0.12636294866462575,
+          0.15012595106338444
+        ]
+      },
+      "sex_recorded: Female": {
+        "people": 1012,
+        "ipcw_roc_auc": 0.7607448448614457,
+        "ipcw_brier": 0.12286724902170816,
+        "mean_predicted_risk": 0.2669857618519522,
+        "observed_risk_lower": 0.16937693179219582,
+        "observed_risk_upper": 0.2473347969065081,
+        "ipcw_roc_auc_95": [
+          0.7213901173105972,
+          0.8055700233024566
+        ],
+        "ipcw_brier_95": [
+          0.11055334710517997,
+          0.13282281402956575
+        ]
+      },
+      "age_band: 18–24": {
+        "people": 573,
+        "ipcw_roc_auc": 0.7375422773833764,
+        "ipcw_brier": 0.15829441337686015,
+        "mean_predicted_risk": 0.35419832154322295,
+        "observed_risk_lower": 0.248987591146491,
+        "observed_risk_upper": 0.33814247381872414,
+        "ipcw_roc_auc_95": [
+          0.6930526259608777,
+          0.7805086369574242
+        ],
+        "ipcw_brier_95": [
+          0.14356287840360243,
+          0.1732356586214401
+        ]
+      },
+      "age_band: 25–34": {
+        "people": 476,
+        "ipcw_roc_auc": 0.8009418766609943,
+        "ipcw_brier": 0.1276564513694806,
+        "mean_predicted_risk": 0.26498561524730213,
+        "observed_risk_lower": 0.1719105358624679,
+        "observed_risk_upper": 0.23517722639696761,
+        "ipcw_roc_auc_95": [
+          0.7510742735688565,
+          0.8528530943769093
+        ],
+        "ipcw_brier_95": [
+          0.11141610789176813,
+          0.1438005084781036
+        ]
+      },
+      "age_band: 35–44": {
+        "people": 356,
+        "ipcw_roc_auc": 0.7113584723547339,
+        "ipcw_brier": 0.13569242771201295,
+        "mean_predicted_risk": 0.21404859856283356,
+        "observed_risk_lower": 0.16571164024903715,
+        "observed_risk_upper": 0.21400351563509779,
+        "ipcw_roc_auc_95": [
+          0.639285466989589,
+          0.7757712910954774
+        ],
+        "ipcw_brier_95": [
+          0.11382564956336842,
+          0.15720528572173534
+        ]
+      },
+      "age_band: 45–54": {
+        "people": 315,
+        "ipcw_roc_auc": 0.7429505001070023,
+        "ipcw_brier": 0.09598253215569617,
+        "mean_predicted_risk": 0.1530802444985918,
+        "observed_risk_lower": 0.11750486054954312,
+        "observed_risk_upper": 0.1462770638972012,
+        "ipcw_roc_auc_95": [
+          0.6624019504568817,
+          0.81216753639254
+        ],
+        "ipcw_brier_95": [
+          0.07652471626814542,
+          0.11502237339711113
+        ]
+      },
+      "age_band: 55–64": {
+        "people": 247,
+        "ipcw_roc_auc": 0.6796556011789923,
+        "ipcw_brier": 0.10825902524916753,
+        "mean_predicted_risk": 0.1623861694539391,
+        "observed_risk_lower": 0.09781073446327693,
+        "observed_risk_upper": 0.15712556208924244,
+        "ipcw_roc_auc_95": [
+          0.5700613023807993,
+          0.7740146346636086
+        ],
+        "ipcw_brier_95": [
+          0.08438318835138184,
+          0.1339743844941342
+        ]
+      },
+      "education_level: Less than high school": {
+        "people": 382,
+        "ipcw_roc_auc": 0.7626898888040377,
+        "ipcw_brier": 0.1005428295599609,
+        "mean_predicted_risk": 0.1876475440757424,
+        "observed_risk_lower": 0.11692653526975563,
+        "observed_risk_upper": 0.17989009860386004,
+        "ipcw_roc_auc_95": [
+          0.6982302046722687,
+          0.8283151419488249
+        ],
+        "ipcw_brier_95": [
+          0.08130502408038434,
+          0.11667267913273648
+        ]
+      },
+      "education_level: GED": {
+        "people": 220,
+        "ipcw_roc_auc": 0.7387440237715984,
+        "ipcw_brier": 0.09447282302704273,
+        "mean_predicted_risk": 0.1727270187327003,
+        "observed_risk_lower": 0.09214429610947095,
+        "observed_risk_upper": 0.12888431042702087,
+        "ipcw_roc_auc_95": [
+          0.6251888429258394,
+          0.8441553910086885
+        ],
+        "ipcw_brier_95": [
+          0.07303220173005126,
+          0.12164587377620512
+        ]
+      },
+      "education_level: High school graduate": {
+        "people": 490,
+        "ipcw_roc_auc": 0.7619479074790163,
+        "ipcw_brier": 0.12276852324441498,
+        "mean_predicted_risk": 0.24323333917628223,
+        "observed_risk_lower": 0.14644490644490643,
+        "observed_risk_upper": 0.19853015799792406,
+        "ipcw_roc_auc_95": [
+          0.708216710787736,
+          0.8174357608000193
+        ],
+        "ipcw_brier_95": [
+          0.1047024660086417,
+          0.13805328490893992
+        ]
+      },
+      "education_level: Some college or associate degree": {
+        "people": 761,
+        "ipcw_roc_auc": 0.7292145721411333,
+        "ipcw_brier": 0.1497340529191554,
+        "mean_predicted_risk": 0.2945927685138161,
+        "observed_risk_lower": 0.2179355888176304,
+        "observed_risk_upper": 0.29227271947039063,
+        "ipcw_roc_auc_95": [
+          0.6814699181719269,
+          0.7774016662069707
+        ],
+        "ipcw_brier_95": [
+          0.1351515681099753,
+          0.16395942193713522
+        ]
+      },
+      "education_level: Bachelor or advanced degree": {
+        "people": 221,
+        "ipcw_roc_auc": 0.7495107983204131,
+        "ipcw_brier": 0.17313204186915077,
+        "mean_predicted_risk": 0.335417983115088,
+        "observed_risk_lower": 0.26499377351669096,
+        "observed_risk_upper": 0.3863238659308117,
+        "ipcw_roc_auc_95": [
+          0.6718236715522407,
+          0.8205750482895291
+        ],
+        "ipcw_brier_95": [
+          0.14441974170679656,
+          0.2066659005538467
+        ]
+      }
+    }
+  },
+  "never": {
+    "overall": {
+      "ipcw_roc_auc": 0.7972580285600224,
+      "ipcw_brier": 0.05166076179389816,
+      "mean_predicted_risk": 0.07109267225865613,
+      "observed_risk_lower": 0.06270476689311968,
+      "observed_risk_upper": 0.07641239451827772,
+      "ipcw_roc_auc_95": [
+        0.7667654647544943,
+        0.8272215387204752
+      ],
+      "ipcw_brier_95": [
+        0.04594025153233538,
+        0.05748124584826983
+      ]
+    },
+    "subgroups": {
+      "sex_recorded: Male": {
+        "people": 1654,
+        "ipcw_roc_auc": 0.8193774139330673,
+        "ipcw_brier": 0.05334417280331148,
+        "mean_predicted_risk": 0.079950911752263,
+        "observed_risk_lower": 0.06703436063634717,
+        "observed_risk_upper": 0.08342494814639462,
+        "ipcw_roc_auc_95": [
+          0.7780623300840906,
+          0.8600971662260433
+        ],
+        "ipcw_brier_95": [
+          0.045951884249915365,
+          0.062093910901664454
+        ]
+      },
+      "sex_recorded: Female": {
+        "people": 1795,
+        "ipcw_roc_auc": 0.7767450833120644,
+        "ipcw_brier": 0.05039196797293744,
+        "mean_predicted_risk": 0.06323133963985063,
+        "observed_risk_lower": 0.05901257082312652,
+        "observed_risk_upper": 0.07035932897879907,
+        "ipcw_roc_auc_95": [
+          0.7276180092082188,
+          0.8228128306952728
+        ],
+        "ipcw_brier_95": [
+          0.042082267175702466,
+          0.05831381238910798
+        ]
+      },
+      "age_band: 18–24": {
+        "people": 2082,
+        "ipcw_roc_auc": 0.7314222057959194,
+        "ipcw_brier": 0.0425831012347506,
+        "mean_predicted_risk": 0.06246935928682548,
+        "observed_risk_lower": 0.04738970473570973,
+        "observed_risk_upper": 0.06373666428943672,
+        "ipcw_roc_auc_95": [
+          0.6804706700517398,
+          0.7891068310290149
+        ],
+        "ipcw_brier_95": [
+          0.03534526570572414,
+          0.05041824623605074
+        ]
+      },
+      "age_band: 25–34": {
+        "people": 430,
+        "ipcw_roc_auc": 0.831227691896122,
+        "ipcw_brier": 0.055458458570018764,
+        "mean_predicted_risk": 0.07728598531191638,
+        "observed_risk_lower": 0.06610202147504358,
+        "observed_risk_upper": 0.07276204986544735,
+        "ipcw_roc_auc_95": [
+          0.7631408700914829,
+          0.8922468441426082
+        ],
+        "ipcw_brier_95": [
+          0.03976650523053237,
+          0.07414418724831234
+        ]
+      },
+      "age_band: 35–44": {
+        "people": 301,
+        "ipcw_roc_auc": 0.9078063429354809,
+        "ipcw_brier": 0.05547067072310062,
+        "mean_predicted_risk": 0.07706069318045149,
+        "observed_risk_lower": 0.07850385038503849,
+        "observed_risk_upper": 0.10105457057333633,
+        "ipcw_roc_auc_95": [
+          0.8526400239492585,
+          0.9529990588553021
+        ],
+        "ipcw_brier_95": [
+          0.0361431514248589,
+          0.07856169712551404
+        ]
+      },
+      "age_band: 45–54": {
+        "people": 293,
+        "ipcw_roc_auc": 0.8396750941114064,
+        "ipcw_brier": 0.08721239890867252,
+        "mean_predicted_risk": 0.09865567641559617,
+        "observed_risk_lower": 0.1211379833866803,
+        "observed_risk_upper": 0.13130179043379767,
+        "ipcw_roc_auc_95": [
+          0.7655712335807933,
+          0.906975502478303
+        ],
+        "ipcw_brier_95": [
+          0.06466368403147496,
+          0.11504924201285724
+        ]
+      },
+      "age_band: 55–64": {
+        "people": 217,
+        "ipcw_roc_auc": 0.8246819299016536,
+        "ipcw_brier": 0.07819981891647888,
+        "mean_predicted_risk": 0.12290737362957002,
+        "observed_risk_lower": 0.10836501901140681,
+        "observed_risk_upper": 0.1102558609922184,
+        "ipcw_roc_auc_95": [
+          0.7128717147934684,
+          0.9146217997525384
+        ],
+        "ipcw_brier_95": [
+          0.05051742739403172,
+          0.10739908752239408
+        ]
+      },
+      "age_band: 65+": {
+        "people": 163,
+        "ipcw_roc_auc": 0.80456647898161,
+        "ipcw_brier": 0.05221517559047998,
+        "mean_predicted_risk": 0.07036491696741037,
+        "observed_risk_lower": 0.05633802816901412,
+        "observed_risk_upper": 0.05696274420717861,
+        "ipcw_roc_auc_95": [
+          0.6313282625743147,
+          0.9274873879404426
+        ],
+        "ipcw_brier_95": [
+          0.02822671375383392,
+          0.0841081757757387
+        ]
+      },
+      "education_level: Less than high school": {
+        "people": 542,
+        "ipcw_roc_auc": 0.8417653419608514,
+        "ipcw_brier": 0.056199746361421325,
+        "mean_predicted_risk": 0.10822084021315877,
+        "observed_risk_lower": 0.07376537730782892,
+        "observed_risk_upper": 0.10853300741217972,
+        "ipcw_roc_auc_95": [
+          0.7691753950761194,
+          0.9106355362376576
+        ],
+        "ipcw_brier_95": [
+          0.042918544194636414,
+          0.07132693414673882
+        ]
+      },
+      "education_level: High school graduate": {
+        "people": 1067,
+        "ipcw_roc_auc": 0.7390505313529423,
+        "ipcw_brier": 0.06059925850695285,
+        "mean_predicted_risk": 0.07346439412110949,
+        "observed_risk_lower": 0.07347940067555742,
+        "observed_risk_upper": 0.09016268706911044,
+        "ipcw_roc_auc_95": [
+          0.6761595670945195,
+          0.8103297356685675
+        ],
+        "ipcw_brier_95": [
+          0.0495836547221012,
+          0.07259787671775117
+        ]
+      },
+      "education_level: Some college or associate degree": {
+        "people": 1045,
+        "ipcw_roc_auc": 0.8036261173246435,
+        "ipcw_brier": 0.04748508906115848,
+        "mean_predicted_risk": 0.06437332855586034,
+        "observed_risk_lower": 0.055721694212110144,
+        "observed_risk_upper": 0.0644077063400082,
+        "ipcw_roc_auc_95": [
+          0.7375098528091423,
+          0.8650223789002358
+        ],
+        "ipcw_brier_95": [
+          0.03744017805609867,
+          0.05831439175760872
+        ]
+      },
+      "education_level: Bachelor or advanced degree": {
+        "people": 682,
+        "ipcw_roc_auc": 0.8712349056181055,
+        "ipcw_brier": 0.029771216020281623,
+        "mean_predicted_risk": 0.03017596179104101,
+        "observed_risk_lower": 0.03164394134293792,
+        "observed_risk_upper": 0.03216508962418978,
+        "ipcw_roc_auc_95": [
+          0.8050199519897379,
+          0.9258412087188009
+        ],
+        "ipcw_brier_95": [
+          0.019072210883055957,
+          0.04181459060159971
+        ]
+      }
+    }
+  }
+}

@@ -15,6 +15,7 @@ import pandas as pd
 from path_project.errors import BoundaryError
 
 MONTHS_PER_YEAR = 12.
+MINIMUM_PERIOD_ROWS = 50  # rows followed into a period for a wave group's hazard to count as observed
 
 
 class Preprocessor:
@@ -205,7 +206,12 @@ class PiecewiseHazardModel:
         np.add.at(d_log, self._group, m)
         return value, -m, -d_log
 
-    def fit(self, frame, preprocessor=None, start=None):
+    def fit(self, frame, preprocessor=None, start=None, borrow_unobserved=False):
+        """Fit by penalized maximum likelihood.
+
+        ``borrow_unobserved`` replaces the baseline hazard of any (wave group, period)
+        without data by the average of the groups that did observe the period.
+        """
         from scipy.optimize import minimize
         if start is None or not self.wave_group:
             self.wave_group = self._define_groups(frame)
@@ -248,7 +254,24 @@ class PiecewiseHazardModel:
         self.coefficients, self.deltas, self.log_baseline = unpack(fit.x)
         self.shift = 0.
         self.optimization = {'success': True, 'iterations': int(fit.nit), 'objective': float(fit.fun)}
+        if borrow_unobserved:
+            self._borrow_unobserved(right)
         return self
+
+    def _borrow_unobserved(self, right_years):
+        """A group never followed into a period keeps the optimizer's starting value there."""
+        time = exposure(right_years, self.knots)
+        seen = np.array([(time[self._group == g] > 0).sum(axis=0) >= MINIMUM_PERIOD_ROWS
+                         for g in range(len(self.log_baseline))])
+        hazard = np.exp(self.log_baseline)
+        for j in range(hazard.shape[1]):
+            have = seen[:, j]
+            if have.any():
+                pooled = np.average(hazard[have, j], weights=self.group_weights[have])
+            else:  # nobody reaches this period: carry the previous one forward
+                pooled = np.average(hazard[:, max(j-1, 0)], weights=self.group_weights)
+            hazard[~have, j] = pooled
+        self.log_baseline = np.log(hazard)
 
     def parameters(self):
         return np.r_[self.coefficients, self.deltas.ravel(), self.log_baseline.ravel()]

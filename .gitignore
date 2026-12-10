@@ -57,3 +57,16 @@ secrets.toml
 # Local assistant/tooling state and logs
 /.claude/
 *.log
+
+# Manuscript files (the cover page lists student IDs) and course material
+/paper/
+/paper notes on class/
+*.docx
+*.pptx
+*.zip
+
+# Team and course notes, kept locally
+/TEAM_SETUP.md
+/docs/faculty_guide.md
+/docs/report.md
+/docs/tripod_ai_checklist.md

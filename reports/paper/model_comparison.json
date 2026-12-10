@@ -1,0 +1,960 @@
+{
+  "former": {
+    "horizon_months": 36,
+    "test_people": 1301,
+    "features": [
+      "last_cigarette_recency_days",
+      "age_band",
+      "education_level",
+      "employment_status",
+      "electronic_nicotine_p30d",
+      "household_tobacco_any",
+      "mental_health",
+      "emotional_problems_7d",
+      "prior_regular_cigarettes_per_day",
+      "regular_smoking_months",
+      "home_combustible_smoking_rules",
+      "social_satisfaction"
+    ],
+    "models": {
+      "Survival model": {
+        "roc_auc": 0.8399002507995552,
+        "pr_auc": 0.5191540166970823,
+        "brier": 0.11961270746718078,
+        "mean_predicted_risk": 0.2379436414848323,
+        "observed_risk_lower": 0.19404406438158822,
+        "observed_risk_upper": 0.23285195800857617,
+        "threshold": 0.2668913261522128,
+        "accuracy": 0.7485963557287596,
+        "precision": 0.4251938713946029,
+        "recall": 0.8218924702596209,
+        "specificity": 0.730840514760221,
+        "f1": 0.5604481897158915
+      },
+      "Survival model (uncorrected)": {
+        "roc_auc": 0.8413412797620704,
+        "pr_auc": 0.52432751757746,
+        "brier": 0.12205993354450526,
+        "mean_predicted_risk": 0.2661229862407539,
+        "observed_risk_lower": 0.19404406438158822,
+        "observed_risk_upper": 0.23285195800857617,
+        "threshold": 0.3677399200102623,
+        "accuracy": 0.7878224360801364,
+        "precision": 0.47071701105365565,
+        "recall": 0.7076638390208352,
+        "specificity": 0.8072407000734733,
+        "f1": 0.5653679913647367
+      },
+      "Logistic regression": {
+        "roc_auc": 0.8391057124298265,
+        "pr_auc": 0.5256115343041243,
+        "brier": 0.11830555082356456,
+        "mean_predicted_risk": 0.21318553127051776,
+        "observed_risk_lower": 0.19404406438158822,
+        "observed_risk_upper": 0.23285195800857617,
+        "threshold": 0.2800782892531304,
+        "accuracy": 0.77672021870619,
+        "precision": 0.4547019910801582,
+        "recall": 0.7276493023984831,
+        "specificity": 0.7886075525944447,
+        "f1": 0.5596705284353044,
+        "settings": {
+          "C": 0.1,
+          "max_iter": 5000
+        }
+      },
+      "Logistic regression (balanced)": {
+        "roc_auc": 0.8398598617139776,
+        "pr_auc": 0.5201649811500055,
+        "brier": 0.17218781792999713,
+        "mean_predicted_risk": 0.41662142395161345,
+        "observed_risk_lower": 0.19404406438158822,
+        "observed_risk_upper": 0.23285195800857617,
+        "threshold": 0.639369624085175,
+        "accuracy": 0.7975622918685857,
+        "precision": 0.48612865535148153,
+        "recall": 0.6676279306686668,
+        "specificity": 0.8290386377646977,
+        "f1": 0.5626023238239324,
+        "settings": {
+          "C": 0.1,
+          "max_iter": 5000
+        }
+      },
+      "Naive Bayes": {
+        "roc_auc": 0.7944651137052376,
+        "pr_auc": 0.401897891451239,
+        "brier": 0.2692425984309711,
+        "mean_predicted_risk": 0.4331311801258119,
+        "observed_risk_lower": 0.19404406438158822,
+        "observed_risk_upper": 0.23285195800857617,
+        "threshold": 0.545213732042943,
+        "accuracy": 0.7009384628137093,
+        "precision": 0.3750984479665081,
+        "recall": 0.8012225724779725,
+        "specificity": 0.6766448325951469,
+        "f1": 0.5109784458304767,
+        "settings": {
+          "var_smoothing": 0.1
+        }
+      },
+      "Naive Bayes (balanced)": {
+        "roc_auc": 0.7944651137052376,
+        "pr_auc": 0.401897891451239,
+        "brier": 0.2986876564078847,
+        "mean_predicted_risk": 0.4769649802843406,
+        "observed_risk_lower": 0.19404406438158822,
+        "observed_risk_upper": 0.23285195800857617,
+        "threshold": 0.8240270388489455,
+        "accuracy": 0.7009384628137093,
+        "precision": 0.3750984479665081,
+        "recall": 0.8012225724779725,
+        "specificity": 0.6766448325951469,
+        "f1": 0.5109784458304767,
+        "settings": {
+          "var_smoothing": 0.1
+        }
+      },
+      "Decision tree": {
+        "roc_auc": 0.8176810635844071,
+        "pr_auc": 0.4629626960160007,
+        "brier": 0.12498565352440895,
+        "mean_predicted_risk": 0.2118938474180217,
+        "observed_risk_lower": 0.19404406438158822,
+        "observed_risk_upper": 0.23285195800857617,
+        "threshold": 0.22648378073066577,
+        "accuracy": 0.7397929275979894,
+        "precision": 0.40888483026207495,
+        "recall": 0.7501897658593853,
+        "specificity": 0.7372743137816017,
+        "f1": 0.5292864084920672,
+        "settings": {
+          "max_depth": 7,
+          "min_samples_leaf": 50
+        }
+      },
+      "Decision tree (balanced)": {
+        "roc_auc": 0.828973444899582,
+        "pr_auc": 0.4879982034788378,
+        "brier": 0.1748440722965523,
+        "mean_predicted_risk": 0.4044178123758085,
+        "observed_risk_lower": 0.19404406438158822,
+        "observed_risk_upper": 0.23285195800857617,
+        "threshold": 0.5854081904080936,
+        "accuracy": 0.7605126269313858,
+        "precision": 0.4324520275169083,
+        "recall": 0.7301369462112354,
+        "specificity": 0.7678710764157852,
+        "f1": 0.5431828615086907,
+        "settings": {
+          "max_depth": 7,
+          "min_samples_leaf": 50
+        }
+      },
+      "Random forest": {
+        "roc_auc": 0.8411481387253726,
+        "pr_auc": 0.5124897688679967,
+        "brier": 0.1186177424526536,
+        "mean_predicted_risk": 0.21347148250668985,
+        "observed_risk_lower": 0.19404406438158822,
+        "observed_risk_upper": 0.23285195800857617,
+        "threshold": 0.2586390149229358,
+        "accuracy": 0.7561580754907076,
+        "precision": 0.4302784807618527,
+        "recall": 0.7727237855607012,
+        "specificity": 0.75214506449529,
+        "f1": 0.5527610808514613,
+        "settings": {
+          "n_estimators": 400,
+          "min_samples_leaf": 10,
+          "max_features": "sqrt"
+        }
+      },
+      "Random forest (balanced)": {
+        "roc_auc": 0.8401874700053291,
+        "pr_auc": 0.5127411159933254,
+        "brier": 0.16698510903809904,
+        "mean_predicted_risk": 0.40467359781472,
+        "observed_risk_lower": 0.19404406438158822,
+        "observed_risk_upper": 0.23285195800857617,
+        "threshold": 0.531251751390574,
+        "accuracy": 0.7432277261879614,
+        "precision": 0.4162022790089954,
+        "recall": 0.7865549540584801,
+        "specificity": 0.732731789635245,
+        "f1": 0.5443591698219113,
+        "settings": {
+          "n_estimators": 400,
+          "min_samples_leaf": 10,
+          "max_features": "sqrt"
+        }
+      },
+      "XGBoost": {
+        "roc_auc": 0.8464813176976564,
+        "pr_auc": 0.5291943777214992,
+        "brier": 0.11684520089789377,
+        "mean_predicted_risk": 0.2129192767051332,
+        "observed_risk_lower": 0.19404406438158822,
+        "observed_risk_upper": 0.23285195800857617,
+        "threshold": 0.21682593598961836,
+        "accuracy": 0.7380307124903385,
+        "precision": 0.41524582242449415,
+        "recall": 0.8411768765178617,
+        "specificity": 0.7130437551773916,
+        "f1": 0.55601539862048,
+        "settings": {
+          "n_estimators": 400,
+          "max_depth": 3,
+          "learning_rate": 0.03,
+          "subsample": 0.8,
+          "colsample_bytree": 0.8,
+          "min_child_weight": 5,
+          "reg_lambda": 5.0
+        }
+      },
+      "XGBoost (balanced)": {
+        "roc_auc": 0.8460052497271564,
+        "pr_auc": 0.5257776475017721,
+        "brier": 0.1678279270540854,
+        "mean_predicted_risk": 0.40743908057269984,
+        "observed_risk_lower": 0.19404406438158822,
+        "observed_risk_upper": 0.23285195800857617,
+        "threshold": 0.511760887503624,
+        "accuracy": 0.7389831811597851,
+        "precision": 0.4162325234614677,
+        "recall": 0.8409727669224486,
+        "specificity": 0.7142764026785534,
+        "f1": 0.5568545083541777,
+        "settings": {
+          "n_estimators": 400,
+          "max_depth": 3,
+          "learning_rate": 0.03,
+          "subsample": 0.8,
+          "colsample_bytree": 0.8,
+          "min_child_weight": 5,
+          "reg_lambda": 5.0
+        }
+      },
+      "Soft voting (LR + RF + XGBoost)": {
+        "roc_auc": 0.8454756096772108,
+        "pr_auc": 0.5299428741645376,
+        "brier": 0.11693850689014398,
+        "mean_predicted_risk": 0.21319209682744697,
+        "observed_risk_lower": 0.19404406438158822,
+        "observed_risk_upper": 0.23285195800857617,
+        "threshold": 0.24570609576647295,
+        "accuracy": 0.7541798392166046,
+        "precision": 0.4300582327859522,
+        "recall": 0.8010841247407341,
+        "specificity": 0.7428173674152008,
+        "f1": 0.559663666663201
+      },
+      "Soft voting (LR + RF + XGBoost) (balanced)": {
+        "roc_auc": 0.845454693929849,
+        "pr_auc": 0.5267894160753585,
+        "brier": 0.16746356595825632,
+        "mean_predicted_risk": 0.4095780341130111,
+        "observed_risk_lower": 0.19404406438158822,
+        "observed_risk_upper": 0.23285195800857617,
+        "threshold": 0.5253850865093308,
+        "accuracy": 0.743957254703064,
+        "precision": 0.4196386989068398,
+        "recall": 0.8171940781085929,
+        "specificity": 0.7262157768941415,
+        "f1": 0.5545232404325027
+      }
+    },
+    "auc_minus_survival_model": {
+      "Survival model (uncorrected)": {
+        "mean": 0.0014958962407568268,
+        "interval_95": [
+          -0.0013504205185562472,
+          0.004740765011716999
+        ]
+      },
+      "Logistic regression": {
+        "mean": -0.0007882616820739514,
+        "interval_95": [
+          -0.005945801636290826,
+          0.004590192276952049
+        ]
+      },
+      "Naive Bayes": {
+        "mean": -0.04660095534212489,
+        "interval_95": [
+          -0.06800170895157814,
+          -0.025487634574603645
+        ]
+      },
+      "Decision tree": {
+        "mean": -0.02221790513418812,
+        "interval_95": [
+          -0.035773087553433634,
+          -0.008823155302392924
+        ]
+      },
+      "Random forest": {
+        "mean": 0.0010273791766318432,
+        "interval_95": [
+          -0.00953692367195841,
+          0.012038150056860708
+        ]
+      },
+      "XGBoost": {
+        "mean": 0.006470625868961365,
+        "interval_95": [
+          -0.0022843263212564435,
+          0.014978540624846718
+        ]
+      },
+      "Soft voting (LR + RF + XGBoost)": {
+        "mean": 0.005447618025181203,
+        "interval_95": [
+          -0.001331748812250563,
+          0.012528395949465573
+        ]
+      }
+    }
+  },
+  "current": {
+    "horizon_months": 36,
+    "test_people": 2046,
+    "features": [
+      "age_band",
+      "education_level",
+      "employment_status",
+      "electronic_nicotine_p30d",
+      "household_tobacco_any",
+      "mental_health",
+      "emotional_problems_7d",
+      "cigarettes_per_day",
+      "minutes_to_first_cigarette",
+      "regular_smoking_months",
+      "tried_to_quit_12m",
+      "quit_plan_timeframe",
+      "tobacco_addiction_self",
+      "home_combustible_smoking_rules"
+    ],
+    "models": {
+      "Survival model": {
+        "roc_auc": 0.7596523538757747,
+        "pr_auc": 0.4817255808395802,
+        "brier": 0.13106095392795192,
+        "mean_predicted_risk": 0.27755297676677043,
+        "observed_risk_lower": 0.1900447547755754,
+        "observed_risk_upper": 0.26173604152064733,
+        "threshold": 0.29809301087791595,
+        "accuracy": 0.7320916376206213,
+        "precision": 0.39449737204530205,
+        "recall": 0.6257509355971717,
+        "specificity": 0.7587975717344478,
+        "f1": 0.48391572482662637
+      },
+      "Survival model (uncorrected)": {
+        "roc_auc": 0.7611180386983724,
+        "pr_auc": 0.4867438445218512,
+        "brier": 0.134675894034293,
+        "mean_predicted_risk": 0.30261789982130266,
+        "observed_risk_lower": 0.1900447547755754,
+        "observed_risk_upper": 0.26173604152064733,
+        "threshold": 0.3427791017816353,
+        "accuracy": 0.7447043665014291,
+        "precision": 0.40858975093285854,
+        "recall": 0.6075875189976093,
+        "specificity": 0.7791392858282274,
+        "f1": 0.4886037907030404
+      },
+      "Logistic regression": {
+        "roc_auc": 0.7625232501923591,
+        "pr_auc": 0.4859988497727375,
+        "brier": 0.12672949608727632,
+        "mean_predicted_risk": 0.22632876690413167,
+        "observed_risk_lower": 0.1900447547755754,
+        "observed_risk_upper": 0.26173604152064733,
+        "threshold": 0.2596119372372435,
+        "accuracy": 0.7552985521803399,
+        "precision": 0.42003551506453035,
+        "recall": 0.5753924425074226,
+        "specificity": 0.8004793777737265,
+        "f1": 0.48559066301967635,
+        "settings": {
+          "C": 0.1,
+          "max_iter": 5000
+        }
+      },
+      "Logistic regression (balanced)": {
+        "roc_auc": 0.7632876889387974,
+        "pr_auc": 0.4853295354028575,
+        "brier": 0.19077808864134882,
+        "mean_predicted_risk": 0.46156798496583823,
+        "observed_risk_lower": 0.1900447547755754,
+        "observed_risk_upper": 0.26173604152064733,
+        "threshold": 0.5944369261059849,
+        "accuracy": 0.7600227045987002,
+        "precision": 0.4252793417000234,
+        "recall": 0.5564837305200752,
+        "specificity": 0.8111385833535811,
+        "f1": 0.48211435381691453,
+        "settings": {
+          "C": 0.1,
+          "max_iter": 5000
+        }
+      },
+      "Naive Bayes": {
+        "roc_auc": 0.7435862705960441,
+        "pr_auc": 0.4466235409555257,
+        "brier": 0.21432482411045367,
+        "mean_predicted_risk": 0.2933993611728434,
+        "observed_risk_lower": 0.1900447547755754,
+        "observed_risk_upper": 0.26173604152064733,
+        "threshold": 0.7639345043662168,
+        "accuracy": 0.7626829814544591,
+        "precision": 0.42423868022793715,
+        "recall": 0.5103898384211915,
+        "specificity": 0.8260427668142629,
+        "f1": 0.46334368603798914,
+        "settings": {
+          "var_smoothing": 0.1
+        }
+      },
+      "Naive Bayes (balanced)": {
+        "roc_auc": 0.7435014378028215,
+        "pr_auc": 0.4439039572887158,
+        "brier": 0.22945707658361986,
+        "mean_predicted_risk": 0.33706710131268763,
+        "observed_risk_lower": 0.1900447547755754,
+        "observed_risk_upper": 0.26173604152064733,
+        "threshold": 0.9280210619607046,
+        "accuracy": 0.7626829814544591,
+        "precision": 0.42423868022793715,
+        "recall": 0.5103898384211915,
+        "specificity": 0.8260427668142629,
+        "f1": 0.46334368603798914,
+        "settings": {
+          "var_smoothing": 0.1
+        }
+      },
+      "Decision tree": {
+        "roc_auc": 0.7268660033828259,
+        "pr_auc": 0.42446707303473546,
+        "brier": 0.13201868534828592,
+        "mean_predicted_risk": 0.21915603428790587,
+        "observed_risk_lower": 0.1900447547755754,
+        "observed_risk_upper": 0.26173604152064733,
+        "threshold": 0.2978915620826711,
+        "accuracy": 0.7629085700711197,
+        "precision": 0.42322217264560275,
+        "recall": 0.499328208251435,
+        "specificity": 0.8291029776922277,
+        "f1": 0.458135996765674,
+        "settings": {
+          "max_depth": 5,
+          "min_samples_leaf": 50
+        }
+      },
+      "Decision tree (balanced)": {
+        "roc_auc": 0.7321766070238678,
+        "pr_auc": 0.4280605132893987,
+        "brier": 0.19698315195369423,
+        "mean_predicted_risk": 0.46137486151081947,
+        "observed_risk_lower": 0.1900447547755754,
+        "observed_risk_upper": 0.26173604152064733,
+        "threshold": 0.6645047731927679,
+        "accuracy": 0.7714636005810342,
+        "precision": 0.4369375296869779,
+        "recall": 0.4799764861031226,
+        "specificity": 0.8446663867781754,
+        "f1": 0.45744690676370553,
+        "settings": {
+          "max_depth": 5,
+          "min_samples_leaf": 50
+        }
+      },
+      "Random forest": {
+        "roc_auc": 0.762219172838928,
+        "pr_auc": 0.4799799461807913,
+        "brier": 0.12725371275770136,
+        "mean_predicted_risk": 0.22625328692928776,
+        "observed_risk_lower": 0.1900447547755754,
+        "observed_risk_upper": 0.26173604152064733,
+        "threshold": 0.2632483508086016,
+        "accuracy": 0.747144953332287,
+        "precision": 0.4112303892298631,
+        "recall": 0.6015418629826795,
+        "specificity": 0.7837110701968216,
+        "f1": 0.48850527630867635,
+        "settings": {
+          "n_estimators": 400,
+          "min_samples_leaf": 10,
+          "max_features": "sqrt"
+        }
+      },
+      "Random forest (balanced)": {
+        "roc_auc": 0.761188823394251,
+        "pr_auc": 0.47650258838139403,
+        "brier": 0.18456761659287094,
+        "mean_predicted_risk": 0.4474690274873352,
+        "observed_risk_lower": 0.1900447547755754,
+        "observed_risk_upper": 0.26173604152064733,
+        "threshold": 0.5377971481197259,
+        "accuracy": 0.7401345263015421,
+        "precision": 0.403335460217549,
+        "recall": 0.6146699383708987,
+        "specificity": 0.7716431486365279,
+        "f1": 0.4870665377973022,
+        "settings": {
+          "n_estimators": 400,
+          "min_samples_leaf": 10,
+          "max_features": "sqrt"
+        }
+      },
+      "XGBoost": {
+        "roc_auc": 0.7636351439894534,
+        "pr_auc": 0.48174219161591214,
+        "brier": 0.1264721601110783,
+        "mean_predicted_risk": 0.2233918784973167,
+        "observed_risk_lower": 0.1900447547755754,
+        "observed_risk_upper": 0.26173604152064733,
+        "threshold": 0.24508356340229523,
+        "accuracy": 0.7514485256082609,
+        "precision": 0.4175659520748715,
+        "recall": 0.6034521565365896,
+        "specificity": 0.7886156799180194,
+        "f1": 0.493587865191771,
+        "settings": {
+          "n_estimators": 400,
+          "max_depth": 2,
+          "learning_rate": 0.03,
+          "subsample": 0.8,
+          "colsample_bytree": 0.8,
+          "min_child_weight": 5,
+          "reg_lambda": 5.0
+        }
+      },
+      "XGBoost (balanced)": {
+        "roc_auc": 0.7614629472595946,
+        "pr_auc": 0.47830874023025044,
+        "brier": 0.18901498949121145,
+        "mean_predicted_risk": 0.45937915829831805,
+        "observed_risk_lower": 0.1900447547755754,
+        "observed_risk_upper": 0.26173604152064733,
+        "threshold": 0.5678093263506889,
+        "accuracy": 0.7535701243282955,
+        "precision": 0.4184772139747835,
+        "recall": 0.5844009167390566,
+        "specificity": 0.796054531765912,
+        "f1": 0.4877132325284532,
+        "settings": {
+          "n_estimators": 400,
+          "max_depth": 2,
+          "learning_rate": 0.03,
+          "subsample": 0.8,
+          "colsample_bytree": 0.8,
+          "min_child_weight": 5,
+          "reg_lambda": 5.0
+        }
+      },
+      "Soft voting (LR + RF + XGBoost)": {
+        "roc_auc": 0.7658666659260955,
+        "pr_auc": 0.48486010773095484,
+        "brier": 0.12597133597561808,
+        "mean_predicted_risk": 0.2253246441102454,
+        "observed_risk_lower": 0.1900447547755754,
+        "observed_risk_upper": 0.26173604152064733,
+        "threshold": 0.27404717352826913,
+        "accuracy": 0.7590650081472573,
+        "precision": 0.4240415707574661,
+        "recall": 0.5591399886098237,
+        "specificity": 0.809273294324405,
+        "f1": 0.4823088813748749
+      },
+      "Soft voting (LR + RF + XGBoost) (balanced)": {
+        "roc_auc": 0.7651967992233841,
+        "pr_auc": 0.48254337004102965,
+        "brier": 0.1868256512925774,
+        "mean_predicted_risk": 0.45613872358383056,
+        "observed_risk_lower": 0.1900447547755754,
+        "observed_risk_upper": 0.26173604152064733,
+        "threshold": 0.6024411732512216,
+        "accuracy": 0.7718440521597516,
+        "precision": 0.4433954014945637,
+        "recall": 0.5352156370416764,
+        "specificity": 0.8312698669546261,
+        "f1": 0.48499790606740556
+      }
+    },
+    "auc_minus_survival_model": {
+      "Survival model (uncorrected)": {
+        "mean": 0.0014687936574964183,
+        "interval_95": [
+          -0.000354438737646731,
+          0.0033358978666966316
+        ]
+      },
+      "Logistic regression": {
+        "mean": 0.002846167626537457,
+        "interval_95": [
+          -0.002791349267505752,
+          0.008225368442574849
+        ]
+      },
+      "Naive Bayes": {
+        "mean": -0.016599264791210894,
+        "interval_95": [
+          -0.030810097246879935,
+          -0.002788476939090307
+        ]
+      },
+      "Decision tree": {
+        "mean": -0.032567503399817496,
+        "interval_95": [
+          -0.05125083847376049,
+          -0.014501975393893578
+        ]
+      },
+      "Random forest": {
+        "mean": 0.0025243965974501474,
+        "interval_95": [
+          -0.0077937303606269515,
+          0.012450359649665786
+        ]
+      },
+      "XGBoost": {
+        "mean": 0.004175478777950041,
+        "interval_95": [
+          -0.003640024684012075,
+          0.011594529674644444
+        ]
+      },
+      "Soft voting (LR + RF + XGBoost)": {
+        "mean": 0.006258377562808526,
+        "interval_95": [
+          -2.5298751663488058e-05,
+          0.012678410871277216
+        ]
+      }
+    }
+  },
+  "never": {
+    "horizon_months": 36,
+    "test_people": 3459,
+    "features": [
+      "age_band",
+      "education_level",
+      "employment_status",
+      "electronic_nicotine_p30d",
+      "household_tobacco_any",
+      "mental_health",
+      "emotional_problems_7d",
+      "alcohol_days_30d",
+      "alcohol_drinks_per_drinking_day",
+      "home_combustible_smoking_rules",
+      "sex_recorded",
+      "traditional_cigar_p30d",
+      "cigarillo_p30d",
+      "filtered_cigar_p30d",
+      "hookah_p30d",
+      "smokeless_tobacco_p30d",
+      "snus_p30d"
+    ],
+    "models": {
+      "Survival model": {
+        "roc_auc": 0.7972580285600224,
+        "pr_auc": 0.2760048771550983,
+        "brier": 0.05166076179389816,
+        "mean_predicted_risk": 0.07109267225865613,
+        "observed_risk_lower": 0.06270476689311968,
+        "observed_risk_upper": 0.07641239451827772,
+        "threshold": 0.13409473086107526,
+        "accuracy": 0.8866119147490629,
+        "precision": 0.27108274288936257,
+        "recall": 0.4904026745251964,
+        "specificity": 0.9128096537489797,
+        "f1": 0.3491588915305415
+      },
+      "Survival model (uncorrected)": {
+        "roc_auc": 0.797443078379636,
+        "pr_auc": 0.27599079922224723,
+        "brier": 0.05166696687762198,
+        "mean_predicted_risk": 0.06912988516379431,
+        "observed_risk_lower": 0.06270476689311968,
+        "observed_risk_upper": 0.07641239451827772,
+        "threshold": 0.1270368463504461,
+        "accuracy": 0.8853479988688013,
+        "precision": 0.27168589422146594,
+        "recall": 0.5049174403582514,
+        "specificity": 0.9105024361399279,
+        "f1": 0.3532793130896967
+      },
+      "Logistic regression": {
+        "roc_auc": 0.7979932239280751,
+        "pr_auc": 0.27897508302920726,
+        "brier": 0.0515028961107589,
+        "mean_predicted_risk": 0.06219767403089503,
+        "observed_risk_lower": 0.06270476689311968,
+        "observed_risk_upper": 0.07641239451827772,
+        "threshold": 0.2265378676186894,
+        "accuracy": 0.92347974528306,
+        "precision": 0.3501294712940154,
+        "recall": 0.2730996951164912,
+        "specificity": 0.9664835045981874,
+        "f1": 0.3068542263912951,
+        "settings": {
+          "C": 0.1,
+          "max_iter": 5000
+        }
+      },
+      "Logistic regression (balanced)": {
+        "roc_auc": 0.7978693347122401,
+        "pr_auc": 0.2767950486038451,
+        "brier": 0.16783703922653864,
+        "mean_predicted_risk": 0.3659846394275715,
+        "observed_risk_lower": 0.06270476689311968,
+        "observed_risk_upper": 0.07641239451827772,
+        "threshold": 0.8362249297732406,
+        "accuracy": 0.9249407539590433,
+        "precision": 0.3573231509453103,
+        "recall": 0.2632648143999884,
+        "specificity": 0.9686914084296422,
+        "f1": 0.30316608850799975,
+        "settings": {
+          "C": 0.1,
+          "max_iter": 5000
+        }
+      },
+      "Naive Bayes": {
+        "roc_auc": 0.7741411970873029,
+        "pr_auc": 0.16383606725648867,
+        "brier": 0.14530057198949248,
+        "mean_predicted_risk": 0.15600099026090555,
+        "observed_risk_lower": 0.06270476689311968,
+        "observed_risk_upper": 0.07641239451827772,
+        "threshold": 0.011496124287904919,
+        "accuracy": 0.8145023538358137,
+        "precision": 0.17715369316153493,
+        "recall": 0.5462350000916987,
+        "specificity": 0.8322404512906224,
+        "f1": 0.2675395634541962,
+        "settings": {
+          "var_smoothing": 0.1
+        }
+      },
+      "Naive Bayes (balanced)": {
+        "roc_auc": 0.7739025292421695,
+        "pr_auc": 0.16195864459543957,
+        "brier": 0.16169341494906783,
+        "mean_predicted_risk": 0.18469475112254782,
+        "observed_risk_lower": 0.06270476689311968,
+        "observed_risk_upper": 0.07641239451827772,
+        "threshold": 0.14987795962902864,
+        "accuracy": 0.8145023538358137,
+        "precision": 0.17715369316153493,
+        "recall": 0.5462350000916987,
+        "specificity": 0.8322404512906224,
+        "f1": 0.2675395634541962,
+        "settings": {
+          "var_smoothing": 0.1
+        }
+      },
+      "Decision tree": {
+        "roc_auc": 0.7817099377576879,
+        "pr_auc": 0.21269488520371896,
+        "brier": 0.05392689840081177,
+        "mean_predicted_risk": 0.06107024754281654,
+        "observed_risk_lower": 0.06270476689311968,
+        "observed_risk_upper": 0.07641239451827772,
+        "threshold": 0.17392336804602226,
+        "accuracy": 0.9020560038327576,
+        "precision": 0.26670959221448126,
+        "recall": 0.3311021560524319,
+        "specificity": 0.9398080256601532,
+        "f1": 0.2954378908681183,
+        "settings": {
+          "max_depth": 7,
+          "min_samples_leaf": 50
+        }
+      },
+      "Decision tree (balanced)": {
+        "roc_auc": 0.7658145319329166,
+        "pr_auc": 0.23631444078700892,
+        "brier": 0.1767871340005364,
+        "mean_predicted_risk": 0.36239387699431486,
+        "observed_risk_lower": 0.06270476689311968,
+        "observed_risk_upper": 0.07641239451827772,
+        "threshold": 0.7595730224247362,
+        "accuracy": 0.9136904025587065,
+        "precision": 0.3108252556038856,
+        "recall": 0.3217423858193275,
+        "specificity": 0.9528305791868299,
+        "f1": 0.3161896143972646,
+        "settings": {
+          "max_depth": 7,
+          "min_samples_leaf": 50
+        }
+      },
+      "Random forest": {
+        "roc_auc": 0.8099935905110774,
+        "pr_auc": 0.28323156519924286,
+        "brier": 0.052014622498731754,
+        "mean_predicted_risk": 0.06211683372372172,
+        "observed_risk_lower": 0.06270476689311968,
+        "observed_risk_upper": 0.07641239451827772,
+        "threshold": 0.16707659743604897,
+        "accuracy": 0.9024131174835525,
+        "precision": 0.28630902783833573,
+        "recall": 0.3841760309735387,
+        "specificity": 0.9366794559586359,
+        "f1": 0.32809997628205523,
+        "settings": {
+          "n_estimators": 400,
+          "min_samples_leaf": 10,
+          "max_features": "sqrt"
+        }
+      },
+      "Random forest (balanced)": {
+        "roc_auc": 0.8065728804217913,
+        "pr_auc": 0.2756065121901551,
+        "brier": 0.14564920840852627,
+        "mean_predicted_risk": 0.34241093527624733,
+        "observed_risk_lower": 0.06270476689311968,
+        "observed_risk_upper": 0.07641239451827772,
+        "threshold": 0.6307993946196437,
+        "accuracy": 0.8925716144307887,
+        "precision": 0.2786651421412679,
+        "recall": 0.46089803237568805,
+        "specificity": 0.9211142900873407,
+        "f1": 0.3473299378068402,
+        "settings": {
+          "n_estimators": 400,
+          "min_samples_leaf": 10,
+          "max_features": "sqrt"
+        }
+      },
+      "XGBoost": {
+        "roc_auc": 0.8055545402449189,
+        "pr_auc": 0.283844191672598,
+        "brier": 0.05153863101436945,
+        "mean_predicted_risk": 0.06070019255451053,
+        "observed_risk_lower": 0.06270476689311968,
+        "observed_risk_upper": 0.07641239451827772,
+        "threshold": 0.16986890882253647,
+        "accuracy": 0.909839600973937,
+        "precision": 0.30677705702248487,
+        "recall": 0.360188290114821,
+        "specificity": 0.9461830784120533,
+        "f1": 0.33134406184565396,
+        "settings": {
+          "n_estimators": 200,
+          "max_depth": 4,
+          "learning_rate": 0.03,
+          "subsample": 0.8,
+          "colsample_bytree": 0.8,
+          "min_child_weight": 5,
+          "reg_lambda": 5.0
+        }
+      },
+      "XGBoost (balanced)": {
+        "roc_auc": 0.8012130026522657,
+        "pr_auc": 0.28369432231687286,
+        "brier": 0.1560201765289928,
+        "mean_predicted_risk": 0.3548294403368172,
+        "observed_risk_lower": 0.06270476689311968,
+        "observed_risk_upper": 0.07641239451827772,
+        "threshold": 0.7212215185165406,
+        "accuracy": 0.9047895907829159,
+        "precision": 0.29352586973161127,
+        "recall": 0.3803897644275043,
+        "specificity": 0.9394634155899763,
+        "f1": 0.33135968593428916,
+        "settings": {
+          "n_estimators": 200,
+          "max_depth": 4,
+          "learning_rate": 0.03,
+          "subsample": 0.8,
+          "colsample_bytree": 0.8,
+          "min_child_weight": 5,
+          "reg_lambda": 5.0
+        }
+      },
+      "Soft voting (LR + RF + XGBoost)": {
+        "roc_auc": 0.8104720168638813,
+        "pr_auc": 0.29668487959998413,
+        "brier": 0.051259304317439344,
+        "mean_predicted_risk": 0.0616715667697091,
+        "observed_risk_lower": 0.06270476689311968,
+        "observed_risk_upper": 0.07641239451827772,
+        "threshold": 0.15840917857321074,
+        "accuracy": 0.9059284428836165,
+        "precision": 0.30209444488329845,
+        "recall": 0.39442941977716073,
+        "specificity": 0.9397492540754102,
+        "f1": 0.34214172021602846
+      },
+      "Soft voting (LR + RF + XGBoost) (balanced)": {
+        "roc_auc": 0.806556899422266,
+        "pr_auc": 0.2928641516657518,
+        "brier": 0.15422034380839614,
+        "mean_predicted_risk": 0.3544083383468787,
+        "observed_risk_lower": 0.06270476689311968,
+        "observed_risk_upper": 0.07641239451827772,
+        "threshold": 0.6930042857859592,
+        "accuracy": 0.9012147445241028,
+        "precision": 0.28989120212985,
+        "recall": 0.4089441856102157,
+        "specificity": 0.9337641510257849,
+        "f1": 0.3392768129671555
+      }
+    },
+    "auc_minus_survival_model": {
+      "Survival model (uncorrected)": {
+        "mean": 0.00019045302790130192,
+        "interval_95": [
+          -0.0007313601388942049,
+          0.001196865295613361
+        ]
+      },
+      "Logistic regression": {
+        "mean": 0.0008278385563234596,
+        "interval_95": [
+          -0.0042289795085268585,
+          0.005986388172631633
+        ]
+      },
+      "Naive Bayes": {
+        "mean": -0.023434873827906932,
+        "interval_95": [
+          -0.04650434503659121,
+          -0.00016740037458449217
+        ]
+      },
+      "Decision tree": {
+        "mean": -0.016198679406666725,
+        "interval_95": [
+          -0.03920658905352835,
+          0.00585293938762378
+        ]
+      },
+      "Random forest": {
+        "mean": 0.01268355005145264,
+        "interval_95": [
+          -0.003574874806086083,
+          0.02947933971813697
+        ]
+      },
+      "XGBoost": {
+        "mean": 0.00803085413377896,
+        "interval_95": [
+          -0.00183563864892817,
+          0.019793759093898383
+        ]
+      },
+      "Soft voting (LR + RF + XGBoost)": {
+        "mean": 0.013127067566707696,
+        "interval_95": [
+          0.003833149385952345,
+          0.022976501729108853
+        ]
+      }
+    }
+  }
+}

@@ -266,6 +266,22 @@ def make_model(features, mapping, config, penalty, tvc_penalty=None):
     return PiecewiseHazardModel(features, domains_for(features, mapping, config), config['baseline_hazard_knots_months'], penalty, tvc_penalty)
 
 
+def followable(frame, horizon, config):
+    """Rows whose baseline wave is early enough to be observed for ``horizon`` months.
+
+    For later waves the data ends first, so the only outcomes "known" at the horizon
+    are events; scoring them would reward a model for recognising the wave.
+    """
+    clock = wave_clock(config)
+    waves = [w for w in clock if w < max(clock) and months_between(clock[w], clock[max(clock)]) >= horizon]
+    return frame['starting_wave'].isin(waves).to_numpy()
+
+
+def person_weighted(frame):
+    """Weight every person once in fitting, matching how the model is evaluated."""
+    return frame.assign(fit_weight=frame['row_weight'])
+
+
 def person_index(frame):
     """Map each person to the row positions they own."""
     return [np.asarray(ix) for ix in frame.groupby('PERSONID', sort=False).indices.values()]
@@ -288,7 +304,7 @@ def bootstrap_intervals(test, probabilities, horizon, curves, upper, repetitions
     return result
 
 
-def oof_calibration(frame, features, mapping, config, penalty, tvc_penalty=None, folds=5):
+def oof_calibration(frame, features, mapping, config, penalty, tvc_penalty=None, folds=5, borrow_unobserved=False):
     """Calibration (shift, slope) from out-of-fold predictions; folds split by person.
 
     Predictions become ``shift + slope * linear predictor``. A slope above one corrects
@@ -299,7 +315,7 @@ def oof_calibration(frame, features, mapping, config, penalty, tvc_penalty=None,
     from sklearn.model_selection import GroupKFold
     parts = []
     for fit_ix, hold_ix in GroupKFold(folds).split(frame, groups=frame['PERSONID']):
-        model = make_model(features, mapping, config, penalty, tvc_penalty).fit(frame.iloc[fit_ix])
+        model = make_model(features, mapping, config, penalty, tvc_penalty).fit(frame.iloc[fit_ix], borrow_unobserved=borrow_unobserved)
         hold = frame.iloc[hold_ix]
         left, right, event = model._arrays(hold)
         raw = model._eta_matrix(model.preprocessor.transform(hold[features]), model.coefficients, model.deltas, 0., 1.)
@@ -322,7 +338,7 @@ def _replicate(frame, features, domains, knots, penalty, tvc_penalty, preprocess
     ix = np.concatenate([groups[i] for i in rng.integers(0, len(groups), len(groups))])
     model = PiecewiseHazardModel(features, domains, knots, penalty, tvc_penalty)
     model.wave_group = wave_group  # same strata as the full model so parameters line up
-    model.fit(frame.iloc[ix], preprocessor=preprocessor, start=start)
+    model.fit(frame.iloc[ix], preprocessor=preprocessor, start=start, borrow_unobserved=True)
     return model.replicate_from(model.parameters())
 
 
@@ -383,9 +399,16 @@ def weighted_sensitivity(test, probabilities, horizon, curves, upper, config):
     return m
 
 
-def fit_study(frame, config, mapping, spec):
-    part = {name: frame.loc[frame['split'].eq(name)].reset_index(drop=True) for name in ['train', 'validation', 'calibration', 'test']}
-    train, validation, calibration, test = part['train'], part['validation'], part['calibration'], part['test']
+def fit_final(development, features, mapping, config, penalty, tvc_penalty=None):
+    """The shipped model: person-weighted, unobserved hazards borrowed, calibrated out of fold."""
+    data = person_weighted(development)
+    model = make_model(features, mapping, config, penalty, tvc_penalty).fit(data, borrow_unobserved=True)
+    model.shift, model.slope = oof_calibration(data, features, mapping, config, penalty, tvc_penalty, borrow_unobserved=True)
+    return model
+
+
+def select_model(spec, train, validation, mapping, config):
+    """Choose input groups, penalties and displayed horizons from train/validation only."""
     chosen_groups, path, core_score = select_groups(spec, train, validation, mapping, config)
     features = list(dict.fromkeys(f for g in chosen_groups for f in spec['groups'][g]['features']))
     candidates = []
@@ -410,52 +433,69 @@ def fit_study(frame, config, mapping, spec):
             shown.append(h)
     if config['default_horizon_months'] not in shown:
         raise BoundaryError(f"Default horizon unsupported for {spec['label']}: {horizon_rule}")
+    return {'selected_groups': {g: spec['groups'][g] for g in chosen_groups}, 'selection_path': path,
+            'core_only_validation_loglik': core_score,
+            'selected_candidate': {k: v for k, v in best.items() if k != '_model'},
+            'candidates': [{k: v for k, v in c.items() if k != '_model'} for c in candidates],
+            'supported_horizons_months': shown, 'horizon_selection': horizon_rule}
+
+
+def fit_study(frame, config, mapping, spec, selection=None):
+    """Fit and evaluate one population. ``selection`` reuses earlier choices instead of searching."""
+    part = {name: frame.loc[frame['split'].eq(name)].reset_index(drop=True) for name in ['train', 'validation', 'calibration', 'test']}
+    train, validation, calibration, test = part['train'], part['validation'], part['calibration'], part['test']
+    if selection is None:
+        selection = select_model(spec, train, validation, mapping, config)
+    chosen_groups = list(selection['selected_groups'])
+    features = list(dict.fromkeys(f for g in chosen_groups for f in spec['groups'][g]['features']))
+    best, shown = selection['selected_candidate'], selection['supported_horizons_months']
     development = pd.concat([train, validation, calibration], ignore_index=True)
-    model = make_model(features, mapping, config, best['penalty'], best['tvc_penalty']).fit(development)
-    model.shift, model.slope = oof_calibration(development, features, mapping, config, best['penalty'], best['tvc_penalty'])
-    baseline = make_model([], mapping, config, 1.).fit(development)
-    baseline.shift, baseline.slope = oof_calibration(development, [], mapping, config, 1.)
+    model = fit_final(development, features, mapping, config, best['penalty'], best['tvc_penalty'])
+    baseline = fit_final(development, [], mapping, config, 1.)
     start = model.parameters()
     model.replicates = Parallel(n_jobs=-1)(delayed(_replicate)(
-        development, features, model.preprocessor.domains, config['baseline_hazard_knots_months'], best['penalty'], best['tvc_penalty'],
+        person_weighted(development), features, model.preprocessor.domains, config['baseline_hazard_knots_months'], best['penalty'], best['tvc_penalty'],
         model.preprocessor, start, model.wave_group, config['seed']+1000+i) for i in range(config['prediction_interval_replicates']))
     default = config['default_horizon_months']
     cuts = np.quantile(model.risk(development, [default])[:, 0], [1/3, 2/3]).tolist()
     metrics, intervals = {}, {}
+    def scored(h):
+        """Test and development rows that can be followed for ``h`` months."""
+        return (test.loc[followable(test, h, config)].reset_index(drop=True),
+                development.loc[followable(development, h, config)].reset_index(drop=True))
     for h in config['display_horizons_months']:
-        curves, upper = censor_curves(development, h), censor_curves(development, h, straddle_lost=False)
-        p = model.risk(test, [h])[:, 0]
-        metrics[str(h)] = {'model': horizon_metrics(test, p, h, curves, curves_upper=upper),
-                           'no_input_baseline': horizon_metrics(test, baseline.risk(test, [h])[:, 0], h, curves, curves_upper=upper),
+        held, reference = scored(h)
+        curves, upper = censor_curves(reference, h), censor_curves(reference, h, straddle_lost=False)
+        p = model.risk(held, [h])[:, 0]
+        metrics[str(h)] = {'model': horizon_metrics(held, p, h, curves, curves_upper=upper),
+                           'no_input_baseline': horizon_metrics(held, baseline.risk(held, [h])[:, 0], h, curves, curves_upper=upper),
                            'displayed': h in shown}
         if h in shown:
-            intervals[str(h)] = bootstrap_intervals(test, p, h, curves, upper, config['bootstrap_repetitions'], config['seed']+h)
-    curves, upper = censor_curves(development, default), censor_curves(development, default, straddle_lost=False)
-    p = model.risk(test, [default])[:, 0]
+            intervals[str(h)] = bootstrap_intervals(held, p, h, curves, upper, config['bootstrap_repetitions'], config['seed']+h)
+    held, reference = scored(default)
+    curves, upper = censor_curves(reference, default), censor_curves(reference, default, straddle_lost=False)
+    p = model.risk(held, [default])[:, 0]
     sensitivity = {}
     for position in ['start', 'end']:
-        alt_test, alt_dev = with_clock(test, position), with_clock(development, position)
+        alt_test, alt_dev = with_clock(held, position), with_clock(reference, position)
         sensitivity[position] = horizon_metrics(alt_test, p, default, censor_curves(alt_dev, default), curves_upper=censor_curves(alt_dev, default, straddle_lost=False))
     low, high = model.risk_interval(test, [default], config['prediction_interval_level'])
     results = {
-        'selected_groups': {g: spec['groups'][g] for g in chosen_groups}, 'selection_path': path,
-        'core_only_validation_loglik': core_score,
-        'selected_candidate': {k: v for k, v in best.items() if k != '_model'},
-        'candidates': [{k: v for k, v in c.items() if k != '_model'} for c in candidates],
-        'features': model.features, 'supported_horizons_months': shown, 'horizon_selection': horizon_rule,
+        **selection,
+        'features': model.features,
         'category_reference_horizon_months': default, 'risk_category_cuts': cuts,
         'calibration_log_hazard_shift': float(model.shift), 'calibration_slope': float(model.slope), 'metrics': metrics,
         'default_horizon_bootstrap_95_intervals': intervals[str(default)],
         'bootstrap_95_intervals_by_horizon': intervals,
         'prediction_interval': {'replicates': config['prediction_interval_replicates'], 'level': config['prediction_interval_level'],
             'test_mean_width_at_default_horizon': float(np.mean(high-low)), 'meaning': 'Sampling uncertainty of the fitted model only.'},
-        'test_mean_loglik': {'model': model.mean_log_likelihood(test), 'no_input_baseline': baseline.mean_log_likelihood(test)},
-        'test_log_hazard_shift_needed': model.likelihood_shift(test),
+        'test_mean_loglik': {'model': model.mean_log_likelihood(person_weighted(test)), 'no_input_baseline': baseline.mean_log_likelihood(person_weighted(test))},
+        'test_log_hazard_shift_needed': model.likelihood_shift(person_weighted(test)),
         'clock_sensitivity_at_default_horizon': sensitivity,
-        'subgroups_at_default_horizon': subgroup_report(test, p, default, curves, upper, mapping, config),
-        'weighted_sensitivity_at_default_horizon': weighted_sensitivity(test, p, default, curves, upper, config),
-        'selection_rule': 'Greedy forward selection of input groups by validation interval-censored log-likelihood (gain threshold in config), then ridge and time-varying-effect penalties by validation (proportional hazards stays a candidate). Horizons shown only if validation Brier beats a no-input baseline. Final refit on all non-test people; calibration shift and slope from out-of-fold predictions; test evaluated once after all decisions.',
-        'censoring_assumption': 'Interval-censored likelihood assumes loss to follow-up is noninformative given the inputs. IPCW weights use baseline-wave-stratified loss curves; returns whose interval straddles the horizon are unresolved. Fitting counts every baseline row equally; evaluation gives each person total weight one.',
+        'subgroups_at_default_horizon': subgroup_report(held, p, default, curves, upper, mapping, config),
+        'weighted_sensitivity_at_default_horizon': weighted_sensitivity(held, p, default, curves, upper, config),
+        'selection_rule': 'Greedy forward selection of input groups by validation interval-censored log-likelihood (gain threshold in config), then ridge and time-varying-effect penalties by validation (proportional hazards stays a candidate). Horizons shown only if validation Brier beats a no-input baseline. Final person-weighted refit on all non-test people, borrowing baseline hazards no wave group observed; calibration shift and slope from out-of-fold predictions; test set not used for these choices within a run (the design was refined across earlier runs).',
+        'censoring_assumption': 'Interval-censored likelihood assumes loss to follow-up is noninformative given the inputs. IPCW weights use baseline-wave-stratified loss curves; returns whose interval straddles the horizon are unresolved. Fitting and evaluation both give each person total weight one. Each horizon is scored only on baseline waves that can be followed that long.',
         'calibration_method': 'Log-hazard shift and slope fitted by maximum likelihood on 5-fold out-of-fold predictions (folds by person) over all non-test participants.'}
     return model, baseline, results, development, calibration
 
@@ -469,6 +509,29 @@ def synthetic_background(development, features, size, seed):
     return pd.DataFrame(data)
 
 
+def population_outputs(frame, config, mapping, spec, selection=None):
+    model, baseline, result, development, _ = fit_study(frame, config, mapping, spec, selection)
+    background = synthetic_background(development, model.features, config['background_size'], config['seed'])
+    stored = {'model': model.to_dict(), 'baseline': baseline.to_dict(),
+        'background': {'kind': 'independent_training_marginals', 'columns': model.features,
+                       'rows': [[None if pd.isna(v) else float(v) for v in r] for r in background.to_numpy()]}}
+    return model, stored, result
+
+
+def write_outputs(root, config, models, results, summaries, wave_audit):
+    artifact_dir, report_dir = root/config['artifact_dir'], root/config['report_dir']
+    (artifact_dir/'model.json').write_text(json.dumps({'format': 'reclaim-survival-json-v1', 'version': config['version'], 'populations': models}), encoding='utf-8')
+    json_write(report_dir/'summary.json', {'populations': summaries, 'wave_audit': wave_audit})
+    json_write(report_dir/'results.json', results)
+    outputs = [artifact_dir/'model.json', report_dir/'summary.json', report_dir/'results.json']
+    json_write(report_dir/'manifest.json', {
+        'version': config['version'], 'config_sha256': sha256(root/CONFIG),
+        'output_sha256': {p.relative_to(root).as_posix(): sha256(p) for p in outputs},
+        'cohort_sha256': sha256(root/config['data_dir']/'participants.parquet'),
+        'source_data_sha256': {str(w['wave']): w['sha256'] for w in wave_audit},
+        'integrity_note': 'Hashes detect accidental corruption, not tampering.'})
+
+
 def build_study(root):
     root = Path(root)
     config = read_config(root)
@@ -476,17 +539,13 @@ def build_study(root):
     if any(p.exists() for p in dirs):
         raise BoundaryError('Outputs already exist; move them aside before retraining.')
     cohorts, audit = build_cohorts(root, config)
-    mapping = json.loads((root/'configs/feature_mapping.json').read_text())
+    mapping = json.loads((root/'configs/feature_mapping.json').read_text(encoding='utf-8'))
     frames, models, results, summaries = {}, {}, {}, {}
     for pop, spec in config['populations'].items():
         print(f'--- {spec["label"]} ---', flush=True)
         frame = split_participants(cohorts[pop], config['seed'])
-        model, baseline, result, development, calibration = fit_study(frame, config, mapping, spec)
-        background = synthetic_background(development, model.features, config['background_size'], config['seed'])
+        model, models[pop], result = population_outputs(frame, config, mapping, spec)
         frames[pop] = frame.assign(population=pop)
-        models[pop] = {'model': model.to_dict(), 'baseline': baseline.to_dict(),
-            'background': {'kind': 'independent_training_marginals', 'columns': model.features,
-                           'rows': [[None if pd.isna(v) else float(v) for v in r] for r in background.to_numpy()]}}
         results[pop] = result
         persons = frame.groupby('PERSONID')['event'].max()
         summaries[pop] = {'people': int(len(persons)), 'baseline_rows': len(frame), 'events': int(persons.sum()),
@@ -506,14 +565,24 @@ def build_study(root):
     data_dir, artifact_dir, report_dir = dirs
     union = sorted(set().union(*[f.columns for f in frames.values()]))
     pd.concat(frames.values(), ignore_index=True)[union].to_parquet(data_dir/'participants.parquet', index=False)
-    (artifact_dir/'model.json').write_text(json.dumps({'format': 'reclaim-survival-json-v1', 'version': config['version'], 'populations': models}))
-    json_write(report_dir/'summary.json', {'populations': summaries, 'wave_audit': audit['wave_audit']})
-    json_write(report_dir/'results.json', results)
-    outputs = [artifact_dir/'model.json', report_dir/'summary.json', report_dir/'results.json']
-    json_write(report_dir/'manifest.json', {
-        'version': config['version'], 'config_sha256': sha256(root/CONFIG),
-        'output_sha256': {str(p.relative_to(root)): sha256(p) for p in outputs},
-        'cohort_sha256': sha256(data_dir/'participants.parquet'),
-        'source_data_sha256': {str(w['wave']): w['sha256'] for w in audit['wave_audit']},
-        'integrity_note': 'Hashes detect accidental corruption, not tampering.'})
+    write_outputs(root, config, models, results, summaries, audit['wave_audit'])
     print(json.dumps({k: {'people': v['people'], 'rows': v['baseline_rows'], 'events': v['events']} for k, v in summaries.items()}), flush=True)
+
+
+def refit_study(root):
+    """Refit and re-evaluate from the processed cohort, keeping the recorded input and penalty choices."""
+    root = Path(root)
+    config = read_config(root)
+    report = root/config['report_dir']
+    previous = json.loads((report/'results.json').read_text(encoding='utf-8'))
+    summary = json.loads((report/'summary.json').read_text(encoding='utf-8'))
+    cohort = pd.read_parquet(root/config['data_dir']/'participants.parquet')
+    mapping = json.loads((root/'configs/feature_mapping.json').read_text(encoding='utf-8'))
+    keys = ['selected_groups', 'selection_path', 'core_only_validation_loglik', 'selected_candidate', 'candidates',
+            'supported_horizons_months', 'horizon_selection']
+    models, results = {}, {}
+    for pop, spec in config['populations'].items():
+        print(f'--- {spec["label"]} ---', flush=True)
+        frame = cohort.loc[cohort['population'].eq(pop)].reset_index(drop=True)
+        _, models[pop], results[pop] = population_outputs(frame, config, mapping, spec, {k: previous[pop][k] for k in keys})
+    write_outputs(root, config, models, results, summary['populations'], summary['wave_audit'])

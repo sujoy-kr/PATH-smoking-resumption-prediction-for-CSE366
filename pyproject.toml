@@ -11,6 +11,7 @@ dependencies = ["numpy", "pandas", "pyarrow", "streamlit", "altair"]
 
 [project.optional-dependencies]
 dev = ["pytest", "scikit-learn", "scipy", "joblib"]
+paper = ["matplotlib", "xgboost"]
 
 [tool.setuptools.packages.find]
 where = ["src"]

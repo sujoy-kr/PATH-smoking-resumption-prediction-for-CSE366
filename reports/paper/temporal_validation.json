@@ -1,0 +1,410 @@
+{
+  "former": {
+    "train_people": 6404,
+    "train_events": 1601,
+    "test_people": 2261,
+    "test_events": 710,
+    "selected_groups": [
+      "recency",
+      "age",
+      "education",
+      "employment",
+      "ecig",
+      "household",
+      "mental_health",
+      "emotional",
+      "smoking_history"
+    ],
+    "penalty": 30.0,
+    "tvc_penalty": null,
+    "models": {
+      "uncorrected": {
+        "12": {
+          "supported": false,
+          "known_outcomes": 1732
+        },
+        "24": {
+          "supported": true,
+          "known_outcomes": 1751,
+          "events_by_horizon": 324,
+          "unresolved_at_horizon": 510,
+          "ipcw_brier": 0.17287071977884907,
+          "ipcw_roc_auc": 0.7089698628013466,
+          "ipcw_average_precision": 0.2599953514344463,
+          "mean_predicted_risk": 0.37137506764208533,
+          "observed_risk_lower": 0.1432994250331712,
+          "observed_risk_upper": 0.26271561256081377,
+          "ipcw_observed_risk": 0.20300751879699247,
+          "predicted_within_observed_bounds": false,
+          "calibration_ratio": 1.8293660739406428,
+          "maximum_censor_weight": 1.292857142857143
+        },
+        "36": {
+          "supported": true,
+          "known_outcomes": 1765,
+          "events_by_horizon": 529,
+          "unresolved_at_horizon": 496,
+          "ipcw_brier": 0.19389285025842665,
+          "ipcw_roc_auc": 0.7333326088926457,
+          "ipcw_average_precision": 0.43482121492442327,
+          "mean_predicted_risk": 0.441346297174648,
+          "observed_risk_lower": 0.23396727111897392,
+          "observed_risk_upper": 0.28704113224237066,
+          "ipcw_observed_risk": 0.2605042016806723,
+          "predicted_within_observed_bounds": false,
+          "calibration_ratio": 1.6942003020575196,
+          "maximum_censor_weight": 1.2901998097050429
+        }
+      },
+      "corrected": {
+        "12": {
+          "supported": false,
+          "known_outcomes": 1732
+        },
+        "24": {
+          "supported": true,
+          "known_outcomes": 1751,
+          "events_by_horizon": 324,
+          "unresolved_at_horizon": 510,
+          "ipcw_brier": 0.16672785172902582,
+          "ipcw_roc_auc": 0.7101646152208252,
+          "ipcw_average_precision": 0.26278961560798575,
+          "mean_predicted_risk": 0.3584688443854622,
+          "observed_risk_lower": 0.1432994250331712,
+          "observed_risk_upper": 0.26271561256081377,
+          "ipcw_observed_risk": 0.20300751879699247,
+          "predicted_within_observed_bounds": false,
+          "calibration_ratio": 1.7657909741950548,
+          "maximum_censor_weight": 1.292857142857143
+        },
+        "36": {
+          "supported": true,
+          "known_outcomes": 1765,
+          "events_by_horizon": 529,
+          "unresolved_at_horizon": 496,
+          "ipcw_brier": 0.18543928697582465,
+          "ipcw_roc_auc": 0.7336238664052666,
+          "ipcw_average_precision": 0.43681084668215164,
+          "mean_predicted_risk": 0.41761524825146545,
+          "observed_risk_lower": 0.23396727111897392,
+          "observed_risk_upper": 0.28704113224237066,
+          "ipcw_observed_risk": 0.2605042016806723,
+          "predicted_within_observed_bounds": false,
+          "calibration_ratio": 1.6031036949007866,
+          "maximum_censor_weight": 1.2901998097050429
+        }
+      },
+      "no_input_corrected": {
+        "12": {
+          "supported": false,
+          "known_outcomes": 1732
+        },
+        "24": {
+          "supported": true,
+          "known_outcomes": 1751,
+          "events_by_horizon": 324,
+          "unresolved_at_horizon": 510,
+          "ipcw_brier": 0.12882205818477313,
+          "ipcw_roc_auc": 0.5,
+          "ipcw_average_precision": 0.14951716603929702,
+          "mean_predicted_risk": 0.23466318926252325,
+          "observed_risk_lower": 0.1432994250331712,
+          "observed_risk_upper": 0.26271561256081377,
+          "ipcw_observed_risk": 0.20300751879699247,
+          "predicted_within_observed_bounds": true,
+          "calibration_ratio": 1.1559334878487257,
+          "maximum_censor_weight": 1.292857142857143
+        },
+        "36": {
+          "supported": true,
+          "known_outcomes": 1765,
+          "events_by_horizon": 529,
+          "unresolved_at_horizon": 496,
+          "ipcw_brier": 0.17560166294950696,
+          "ipcw_roc_auc": 0.5,
+          "ipcw_average_precision": 0.2504573182458648,
+          "mean_predicted_risk": 0.26625743164155796,
+          "observed_risk_lower": 0.23396727111897392,
+          "observed_risk_upper": 0.28704113224237066,
+          "ipcw_observed_risk": 0.2605042016806723,
+          "predicted_within_observed_bounds": true,
+          "calibration_ratio": 1.0220849795272708,
+          "maximum_censor_weight": 1.2901998097050429
+        }
+      }
+    }
+  },
+  "current": {
+    "train_people": 11365,
+    "train_events": 2754,
+    "test_people": 2178,
+    "test_events": 974,
+    "selected_groups": [
+      "age",
+      "education",
+      "employment",
+      "ecig",
+      "household",
+      "mental_health",
+      "emotional",
+      "dependence",
+      "addiction",
+      "quit_behaviour",
+      "smoking_duration"
+    ],
+    "penalty": 30.0,
+    "tvc_penalty": null,
+    "models": {
+      "uncorrected": {
+        "12": {
+          "supported": false,
+          "known_outcomes": 1617
+        },
+        "24": {
+          "supported": true,
+          "known_outcomes": 1373,
+          "events_by_horizon": 342,
+          "unresolved_at_horizon": 805,
+          "ipcw_brier": 0.12614502806815078,
+          "ipcw_roc_auc": 0.7261765003278176,
+          "ipcw_average_precision": 0.3535062873796611,
+          "mean_predicted_risk": 0.28131313943819725,
+          "observed_risk_lower": 0.1570247933884297,
+          "observed_risk_upper": 0.34573002754820936,
+          "ipcw_observed_risk": 0.2513774104683195,
+          "predicted_within_observed_bounds": true,
+          "calibration_ratio": 1.119086790313048,
+          "maximum_censor_weight": 1.661631419939577
+        },
+        "36": {
+          "supported": true,
+          "known_outcomes": 1461,
+          "events_by_horizon": 561,
+          "unresolved_at_horizon": 717,
+          "ipcw_brier": 0.14395142240291892,
+          "ipcw_roc_auc": 0.7887340711715182,
+          "ipcw_average_precision": 0.6040592330781352,
+          "mean_predicted_risk": 0.3477933288239935,
+          "observed_risk_lower": 0.2575757575757575,
+          "observed_risk_upper": 0.3741965105601469,
+          "ipcw_observed_risk": 0.3158861340679522,
+          "predicted_within_observed_bounds": true,
+          "calibration_ratio": 1.1010085322364216,
+          "maximum_censor_weight": 1.562380038387716
+        }
+      },
+      "corrected": {
+        "12": {
+          "supported": false,
+          "known_outcomes": 1617
+        },
+        "24": {
+          "supported": true,
+          "known_outcomes": 1373,
+          "events_by_horizon": 342,
+          "unresolved_at_horizon": 805,
+          "ipcw_brier": 0.12438456479651092,
+          "ipcw_roc_auc": 0.7262293996657638,
+          "ipcw_average_precision": 0.3541224008086626,
+          "mean_predicted_risk": 0.27011691464570664,
+          "observed_risk_lower": 0.1570247933884297,
+          "observed_risk_upper": 0.34573002754820936,
+          "ipcw_observed_risk": 0.2513774104683195,
+          "predicted_within_observed_bounds": true,
+          "calibration_ratio": 1.074547287850866,
+          "maximum_censor_weight": 1.661631419939577
+        },
+        "36": {
+          "supported": true,
+          "known_outcomes": 1461,
+          "events_by_horizon": 561,
+          "unresolved_at_horizon": 717,
+          "ipcw_brier": 0.14328554292518578,
+          "ipcw_roc_auc": 0.7889220442260777,
+          "ipcw_average_precision": 0.6053269951746824,
+          "mean_predicted_risk": 0.3353631823672411,
+          "observed_risk_lower": 0.2575757575757575,
+          "observed_risk_upper": 0.3741965105601469,
+          "ipcw_observed_risk": 0.3158861340679522,
+          "predicted_within_observed_bounds": true,
+          "calibration_ratio": 1.0616584465055978,
+          "maximum_censor_weight": 1.562380038387716
+        }
+      },
+      "no_input_corrected": {
+        "12": {
+          "supported": false,
+          "known_outcomes": 1617
+        },
+        "24": {
+          "supported": true,
+          "known_outcomes": 1373,
+          "events_by_horizon": 342,
+          "unresolved_at_horizon": 805,
+          "ipcw_brier": 0.1308694882827597,
+          "ipcw_roc_auc": 0.5,
+          "ipcw_average_precision": 0.17223440164248002,
+          "mean_predicted_risk": 0.203474600771576,
+          "observed_risk_lower": 0.1570247933884297,
+          "observed_risk_upper": 0.34573002754820936,
+          "ipcw_observed_risk": 0.2513774104683195,
+          "predicted_within_observed_bounds": true,
+          "calibration_ratio": 0.8094386858091189,
+          "maximum_censor_weight": 1.661631419939577
+        },
+        "36": {
+          "supported": true,
+          "known_outcomes": 1461,
+          "events_by_horizon": 561,
+          "unresolved_at_horizon": 717,
+          "ipcw_brier": 0.1836633806093625,
+          "ipcw_roc_auc": 0.5,
+          "ipcw_average_precision": 0.2926148609858161,
+          "mean_predicted_risk": 0.2519150903189978,
+          "observed_risk_lower": 0.2575757575757575,
+          "observed_risk_upper": 0.3741965105601469,
+          "ipcw_observed_risk": 0.3158861340679522,
+          "predicted_within_observed_bounds": false,
+          "calibration_ratio": 0.7974870155738042,
+          "maximum_censor_weight": 1.562380038387716
+        }
+      }
+    }
+  },
+  "never": {
+    "train_people": 15904,
+    "train_events": 1322,
+    "test_people": 7217,
+    "test_events": 328,
+    "selected_groups": [
+      "age",
+      "education",
+      "employment",
+      "ecig",
+      "household",
+      "mental_health",
+      "emotional",
+      "home_rules",
+      "other_tobacco",
+      "sex"
+    ],
+    "penalty": 30.0,
+    "tvc_penalty": null,
+    "models": {
+      "uncorrected": {
+        "12": {
+          "supported": false,
+          "known_outcomes": 7018
+        },
+        "24": {
+          "supported": true,
+          "known_outcomes": 6117,
+          "events_by_horizon": 154,
+          "unresolved_at_horizon": 1100,
+          "ipcw_brier": 0.027077996831777137,
+          "ipcw_roc_auc": 0.7711627404978398,
+          "ipcw_average_precision": 0.0799973088861104,
+          "mean_predicted_risk": 0.08105456668351274,
+          "observed_risk_lower": 0.021338506304558694,
+          "observed_risk_upper": 0.03477899404184563,
+          "ipcw_observed_risk": 0.02805875017320216,
+          "predicted_within_observed_bounds": false,
+          "calibration_ratio": 2.888744729653884,
+          "maximum_censor_weight": 1.3453355155482816
+        },
+        "36": {
+          "supported": true,
+          "known_outcomes": 5579,
+          "events_by_horizon": 199,
+          "unresolved_at_horizon": 1638,
+          "ipcw_brier": 0.03397496555073186,
+          "ipcw_roc_auc": 0.7814083089516806,
+          "ipcw_average_precision": 0.1071258904647035,
+          "mean_predicted_risk": 0.09528250895470874,
+          "observed_risk_lower": 0.027573784120825836,
+          "observed_risk_upper": 0.037827352085354,
+          "ipcw_observed_risk": 0.03270056810308992,
+          "predicted_within_observed_bounds": false,
+          "calibration_ratio": 2.913787572568361,
+          "maximum_censor_weight": 1.3453355155482816
+        }
+      },
+      "corrected": {
+        "12": {
+          "supported": false,
+          "known_outcomes": 7018
+        },
+        "24": {
+          "supported": true,
+          "known_outcomes": 6117,
+          "events_by_horizon": 154,
+          "unresolved_at_horizon": 1100,
+          "ipcw_brier": 0.02713093749544293,
+          "ipcw_roc_auc": 0.7718231628859611,
+          "ipcw_average_precision": 0.08021307261361645,
+          "mean_predicted_risk": 0.08131822956963344,
+          "observed_risk_lower": 0.021338506304558694,
+          "observed_risk_upper": 0.03477899404184563,
+          "ipcw_observed_risk": 0.02805875017320216,
+          "predicted_within_observed_bounds": false,
+          "calibration_ratio": 2.898141544711331,
+          "maximum_censor_weight": 1.3453355155482816
+        },
+        "36": {
+          "supported": true,
+          "known_outcomes": 5579,
+          "events_by_horizon": 199,
+          "unresolved_at_horizon": 1638,
+          "ipcw_brier": 0.03332925821937545,
+          "ipcw_roc_auc": 0.7819224543622666,
+          "ipcw_average_precision": 0.1072706143165,
+          "mean_predicted_risk": 0.0922855077646547,
+          "observed_risk_lower": 0.027573784120825836,
+          "observed_risk_upper": 0.037827352085354,
+          "ipcw_observed_risk": 0.03270056810308992,
+          "predicted_within_observed_bounds": false,
+          "calibration_ratio": 2.822137752277598,
+          "maximum_censor_weight": 1.3453355155482816
+        }
+      },
+      "no_input_corrected": {
+        "12": {
+          "supported": false,
+          "known_outcomes": 7018
+        },
+        "24": {
+          "supported": true,
+          "known_outcomes": 6117,
+          "events_by_horizon": 154,
+          "unresolved_at_horizon": 1100,
+          "ipcw_brier": 0.02417427815991276,
+          "ipcw_roc_auc": 0.5,
+          "ipcw_average_precision": 0.021496915875446988,
+          "mean_predicted_risk": 0.07910716688223793,
+          "observed_risk_lower": 0.021338506304558694,
+          "observed_risk_upper": 0.03477899404184563,
+          "ipcw_observed_risk": 0.02805875017320216,
+          "predicted_within_observed_bounds": false,
+          "calibration_ratio": 2.8193403624153635,
+          "maximum_censor_weight": 1.3453355155482816
+        },
+        "36": {
+          "supported": true,
+          "known_outcomes": 5579,
+          "events_by_horizon": 199,
+          "unresolved_at_horizon": 1638,
+          "ipcw_brier": 0.030613029321909777,
+          "ipcw_roc_auc": 0.5,
+          "ipcw_average_precision": 0.027818845464601383,
+          "mean_predicted_risk": 0.08978774559005347,
+          "observed_risk_lower": 0.027573784120825836,
+          "observed_risk_upper": 0.037827352085354,
+          "ipcw_observed_risk": 0.03270056810308992,
+          "predicted_within_observed_bounds": false,
+          "calibration_ratio": 2.745754914929729,
+          "maximum_censor_weight": 1.3453355155482816
+        }
+      }
+    }
+  }
+}

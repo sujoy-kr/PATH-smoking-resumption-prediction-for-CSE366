@@ -4,7 +4,7 @@
 .venv/bin/python run_app.py
 ```
 
-Open http://127.0.0.1:8501. Setup is in [TEAM_SETUP.md](../TEAM_SETUP.md). No API keys are needed.
+Open http://127.0.0.1:8501. Setup is in the [main README](../README.md#run). No API keys are needed.
 
 ## Assessment and results
 
