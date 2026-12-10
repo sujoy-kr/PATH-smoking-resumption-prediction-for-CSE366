@@ -1,7 +1,7 @@
 """Deterministic dictionary transformations; no fitting, joins or file writes.
 
-Stage 3 tests exercise synthetic examples; stage 4 applies these fixed rules to
-local baseline responses. No parameters are learned from any participant.
+These fixed rules are applied to local baseline responses. No parameters are
+learned from any participant.
 """
 from decimal import Decimal, InvalidOperation
 import math

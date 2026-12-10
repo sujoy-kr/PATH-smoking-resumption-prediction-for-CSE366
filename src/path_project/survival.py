@@ -12,7 +12,7 @@ import math
 import numpy as np
 import pandas as pd
 
-from path_project.evaluation import BoundaryError
+from path_project.errors import BoundaryError
 
 MONTHS_PER_YEAR = 12.
 

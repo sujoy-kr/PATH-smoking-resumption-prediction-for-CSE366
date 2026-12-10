@@ -1,0 +1,55 @@
+{
+  "read_encoding": "utf-8-sig",
+  "identifier": "PERSONID",
+  "invalid_identifiers": [
+    "",
+    ".",
+    "-1",
+    "-9",
+    "-97777",
+    "nan",
+    "NaN",
+    "<NA>"
+  ],
+  "feature_reason_suffix": "__reason",
+  "component_reason_suffix": "__component_reasons",
+  "baseline_former_field": "former_established_baseline",
+  "baseline_p30_field": "past30_cigarettes_baseline",
+  "baseline_current_field": "current_established_baseline_qc",
+  "outcome_field": "past30_cigarettes_followup",
+  "secondary_outcome_field": "current_established_followup",
+  "waves": [
+    {
+      "wave": 1,
+      "data": "PATH/DS1001/36498-1001-Data.tsv"
+    },
+    {
+      "wave": 2,
+      "data": "PATH/DS2001/36498-2001-Data.tsv"
+    },
+    {
+      "wave": 3,
+      "data": "PATH/DS3001/36498-3001-Data.tsv"
+    },
+    {
+      "wave": 4,
+      "data": "PATH/DS4001/36498-4001-Data.tsv"
+    },
+    {
+      "wave": 5,
+      "data": "PATH/DS5001/36498-5001-Data.tsv"
+    },
+    {
+      "wave": 6,
+      "data": "PATH/DS6001/36498-6001-Data.tsv"
+    },
+    {
+      "wave": 7,
+      "data": "PATH/DS7001/36498-7001-Data.tsv"
+    },
+    {
+      "wave": 8,
+      "data": "PATH/DS8001/36498-8001-Data.tsv"
+    }
+  ]
+}

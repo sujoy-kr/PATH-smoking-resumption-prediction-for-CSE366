@@ -11,9 +11,9 @@ Health (PATH) Study adult files, waves 1–8:
 | Fewer than 100 lifetime cigarettes | becoming a regular smoker |
 
 Each situation has its **own model** (interval-censored survival model with 100 bootstrap refits, plain JSON in
-`artifacts/longitudinal_v2_4/model.json`, no pickle). Protocol and held-out results:
-[docs/longitudinal_v2_4.md](docs/longitudinal_v2_4.md); short report:
-[docs/final_report_v2_4.md](docs/final_report_v2_4.md); limits:
+`artifacts/v1/model.json`, no pickle). Protocol and held-out results:
+[docs/study_protocol.md](docs/study_protocol.md); short report:
+[docs/report.md](docs/report.md); limits:
 [docs/known_limitations.md](docs/known_limitations.md).
 
 ## Run
@@ -27,7 +27,7 @@ python3.13 -m venv .venv
 ```
 
 Open http://127.0.0.1:8501. The launcher first checks the model hashes, numpy/pandas
-versions and five fictional regression profiles. No raw data, GPU, API key or
+versions and ten fictional regression profiles. No raw data, GPU, API key or
 scikit-learn is needed to run the app. Tests/training: `pip install -r requirements-test.txt`,
 then `python -m pytest -q -p no:cacheprovider`.
 
@@ -60,12 +60,12 @@ clinical use are **not** validated. Months are approximate (wave midpoints).
 ## Reproduce the study (needs the PATH files, which are not in Git)
 
 ```bash
-.venv/bin/python scripts/train_longitudinal_v2_4.py           # writes data/, artifacts/, reports/
-.venv/bin/python scripts/verify_longitudinal_v2_4.py --rebuild-cohort
+.venv/bin/python scripts/train.py           # writes data/, artifacts/, reports/
+.venv/bin/python scripts/verify_study.py --rebuild-cohort
 ```
 
-Retraining reproduces `model.json` byte-for-byte. A changed protocol needs a new
-version name; the script refuses to overwrite an existing run.
+The script refuses to overwrite existing outputs: move `data/processed/v1`,
+`artifacts/v1` and `reports/v1` aside first.
 
 ## Repository map
 
@@ -73,16 +73,15 @@ version name; the script refuses to overwrite an existing run.
 |---|---|---|
 | `app/`, `run_app.py` | Streamlit UI and checked launcher | Yes |
 | `src/path_project/survival.py`, `study.py` | Survival model, metrics, runtime loader, explanations | Yes |
-| `src/path_project/study_training.py` | Cohorts, split, fitting, evaluation (three populations) | Yes |
-| `src/path_project/assessment.py`, `final_inputs.py` | App answer encoding and suppression rules | Yes |
-| other `src/`, `scripts/`, `configs/`, `docs/`, `reports/` | Supporting code and historical v1/v2.1 research (restored for reference) | Yes |
-| `configs/longitudinal_v2_4.json` | Study configuration | Yes |
-| `artifacts/longitudinal_v2_4/model.json` | Fitted model (JSON, no participant rows) | Yes |
-| `reports/longitudinal_v2_4/` | Aggregate results, manifest, verification | Yes |
-| `tests/` | 36 default tests; `--research-tests` adds historical ones | Yes |
+| `src/path_project/study_training.py`, `cohort.py`, `features.py` | Reading PATH files, cohorts, split, fitting, evaluation | Yes |
+| `src/path_project/assessment.py`, `inputs.py` | App answer encoding and suppression rules | Yes |
+| `configs/` | Study settings, input wording, PATH variable mapping | Yes |
+| `artifacts/v1/model.json` | Fitted model (JSON, no participant rows) | Yes |
+| `reports/v1/` | Aggregate results, manifest, verification | Yes |
+| `docs/` | Protocol, report, limitations, faculty guide | Yes |
+| `tests/` | Model, app and handoff tests | Yes |
 | `PATH/`, `data/`, `.venv/`, `releases/` | Raw survey data, processed cohort, environment, local archives | **No** |
 
-v1 (next-survey) and v2.1 material, and the Oct-10 presentation, describe retired
-models. `.gitignore` excludes tabular data and every binary model format;
-the only model exception is the JSON file above. Answers stay in session memory;
+`.gitignore` excludes tabular data and every binary model format;
+the only model included is the JSON file above. Answers stay in session memory;
 there is no external prediction API.

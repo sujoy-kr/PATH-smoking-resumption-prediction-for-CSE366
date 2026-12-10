@@ -1,75 +1,34 @@
-# Reclaim: local smoking-return assessment
+# Reclaim: the app
 
 ```bash
-.venv/bin/python -m streamlit run app/streamlit_app.py
+.venv/bin/python run_app.py
 ```
 
-Open http://127.0.0.1:8501. Restart the existing Streamlit process once after the
-UI/configuration update so toolbar settings take effect. Teammate/faculty setup
-uses the included trained bundle and pinned CPU-only `requirements-app.txt`;
-see [TEAM_SETUP.md](../TEAM_SETUP.md). No API keys are needed.
-
-The app uses only the interval-censored v2.4 model. `legacy_app.py` is restored
-as historical research source, with no route in the current interface. The
-development prompt runner remains removed.
+Open http://127.0.0.1:8501. Setup is in [TEAM_SETUP.md](../TEAM_SETUP.md). No API keys are needed.
 
 ## Assessment and results
 
-- Four eligibility checks and eight model questions, with fixed radio choices.
-  There are no searchable/editable dropdowns or horizon selection controls.
-- Time since the last cigarette starts blank; entering a numeric amount records
-  it directly. There is no separate “supply a number” toggle. The amount can also
-  be cleared, including in fictional examples.
-- Live completion updates immediately. Partial answers are accepted; unknown
-  values use fitted missing handling, but a personalized estimate needs the
-  last-cigarette duration and at least six of eight answers; with fewer, no
-  probability is shown. A blank submission uses the separate no-input study
-  baseline, labeled as a study reference rather than a personal prediction.
-- Profile answers determine interpretation: a confirmed matching profile yields
-  a study-profile assessment; unknown profile answers yield a conditional
-  estimate; answers outside the study population (current/recent smokers,
-  never-smokers, minors, or a last cigarette 30 days ago or less) are
-  suppressed: the app explains why and shows no probability. Short horizons
-  where the model did not beat the no-input baseline are flagged.
-- “How reliable is this estimate?” shows usable-answer coverage, population
-  support, group test ROC-AUC/its available bootstrap interval and calibration.
-  Personal prediction confidence is unvalidated and never fabricated as an
-  “X% sure” score. Answer coverage is explicitly not confidence. A blank
-  reference uses the baseline's own group metrics, not the questionnaire model's.
-- Inputs render outside a batched form so corrections remove stale errors on
-  rerun. Editing any answer removes the previous result. Results persist only
-  in that browser session until an answer changes.
-- Every successful assessment shows 12/18/24/36/48/60-month cumulative
-  probabilities, a probability chart, fixed 36-month relative risk and exact
-  Shapley contributions to the 36-month probability. The model is unchanged.
-- Approximate unconditional median is shown only when risk reaches 50% within
-  follow-up; the conditional median is separately labeled.
-- The responsive layout stacks question/summary columns on small screens and
-  changes the timeline grid from six to three to two columns. Native labeled
-  controls preserve keyboard access. CSS respects reduced-motion preferences.
-- The deployment toolbar is disabled in `.streamlit/config.toml` and hidden by
-  CSS. This is a local app, not a hosted deployment.
+- Four profile questions choose the model (former, current or never-established
+  smoker); the question list adapts to that model.
+- Partial answers are accepted, but a personalized estimate needs at least 75% of
+  the model's inputs (and, for former smokers, the time since the last cigarette).
+  "Not sure" counts as unanswered. With fewer, no probability is shown.
+- No result is shown for under-18s, profiles that cannot be routed, or
+  contradictory answers. Unknown profile answers give a conditional estimate.
+- Each result shows cumulative probabilities at 12/18/24/36/48/60 months with 95%
+  uncertainty ranges, a 36-month relative risk level, exact Shapley contributions
+  and held-out evidence.
+- Editing any answer removes the previous result.
+- The layout adapts to small screens; CSS respects reduced-motion preferences. The
+  deployment toolbar is disabled in `.streamlit/config.toml`. This is a local app.
 
-Months use assumed wave midpoints, not measured individual resumption dates.
-The model underestimates average held-out risk. Calibration limitations and
-unvalidated new-user/clinical performance remain visible; detailed study evidence
-is in a disclosure panel. See [the study protocol](../docs/longitudinal_v2.md).
-
-Only model resources use the shared resource cache. Answers and the current
-result remain in session memory, without files, external calls or shared answer
-caches. Close the session to discard them. Fictional examples are labeled.
+Only model resources use the shared resource cache. Answers and the current result
+remain in session memory, without files, external calls or shared answer caches.
+Fictional examples are labeled.
 
 ## Verification
 
 ```bash
-.venv/bin/python -m pytest tests/test_longitudinal_app.py -q -p no:cacheprovider
+.venv/bin/python -m pytest tests/test_app.py -q -p no:cacheprovider
 .venv/bin/python scripts/verify_runtime.py
 ```
-
-The UI tests exercise manual complete entry, fictional profiles, automatic
-horizons, unchanged supported-profile probability/explanation identity,
-conditional scenarios, blank reference results, partial inputs, optional
-unknowns, reliability scope, numeric clearing, stale-result invalidation, and
-absence of editable dropdown/model-selection controls. Responsive breakpoints
-and toolbar settings are checked in source. No new interactive-browser viewport
-or production hosting validation is claimed by these tests.

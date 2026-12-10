@@ -1,16 +1,16 @@
-"""Validate and encode app answers for every v2.4 input; never invents a value."""
+"""Validate and encode app answers for every model input; never invents a value."""
 import json
 import math
 from pathlib import Path
 
-from path_project.evaluation import BoundaryError
+from path_project.errors import BoundaryError
 
 MISSING = {'unanswered': 'app_unanswered', 'dont_know': 'app_dont_know', 'prefer_not_to_answer': 'app_refused',
            'not_applicable': 'app_not_applicable'}
 
 
 def load_inputs(root):
-    return json.loads((Path(root)/'configs/inputs_v2_4.json').read_text())
+    return json.loads((Path(root)/'configs/inputs.json').read_text())
 
 
 def encode_answers(root, answers, features):

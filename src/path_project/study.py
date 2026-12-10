@@ -1,4 +1,4 @@
-"""Runtime for the v2.2 study bundle: verified JSON loading and exact explanations.
+"""Runtime for the study bundle: verified JSON loading and exact explanations.
 
 No pickle/joblib is read; the model is plain JSON parsed into numpy objects.
 The manifest hashes detect accidental corruption only, not malicious edits.
@@ -11,10 +11,10 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from path_project.evaluation import BoundaryError
+from path_project.errors import BoundaryError
 from path_project.survival import PiecewiseHazardModel
 
-CONFIG = 'configs/longitudinal_v2_4.json'
+CONFIG = 'configs/study.json'
 
 
 def read_config(root):
@@ -36,7 +36,7 @@ def load_study(root):
     if manifest['config_sha256'] != sha256(root/CONFIG):
         raise BoundaryError('Study configuration changed after training; retrain under a new version.')
     stored = json.loads((artifact/'model.json').read_text())
-    if stored.get('format') != 'reclaim-survival-json-v4':
+    if stored.get('format') != 'reclaim-survival-json-v1':
         raise BoundaryError('Unsupported model format.')
     results = json.loads((report/'results.json').read_text())
     summary = json.loads((report/'summary.json').read_text())['populations']

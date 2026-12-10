@@ -1,5 +1,5 @@
 {
-  "purpose": "Fictional software regression profiles for the v2.4 multi-population JSON model. Not participants or outcomes.",
+  "purpose": "Fictional software regression profiles for the v1 multi-population JSON model. Not participants or outcomes.",
   "profiles": [
     {
       "name": "fictional_recent_quit",

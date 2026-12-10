@@ -9,7 +9,7 @@ import zipfile
 ROOT = Path(__file__).resolve().parents[1]
 DIRECTORIES = ['app', 'src', 'scripts', 'configs', 'docs', 'reports', 'tests']
 ROOT_NAMES = ['.gitignore', '.gitattributes', 'pyproject.toml', 'run_app.py']
-MODEL = 'artifacts/longitudinal_v2_4/model.json'
+MODEL = 'artifacts/v1/model.json'
 
 
 def handoff_files(root):
@@ -17,16 +17,13 @@ def handoff_files(root):
     files = {root/name for name in ROOT_NAMES}
     files.update(root.glob('*.md'))
     files.update(root.glob('requirements*.txt'))
-    files.update(root.glob('*.pptx'))
     files.add(root/'.streamlit/config.toml')
     files.add(root/MODEL)
     for directory in DIRECTORIES:
         for path in (root/directory).rglob('*'):
             if not path.is_file() or any(p in ['__pycache__', '.pytest_cache'] for p in path.parts):
                 continue
-            if path.suffix in ['.pyc', '.pyo', '.parquet', '.joblib', '.pkl', '.tsv', '.sav', '.dta', '.feather']:
-                continue
-            if path.suffix == '.csv' and path.relative_to(root).as_posix() not in ['docs/feature_dictionary.csv', 'docs/feature_dictionary_final.csv']:
+            if path.suffix in ['.pyc', '.pyo', '.parquet', '.joblib', '.pkl', '.csv', '.tsv', '.sav', '.dta', '.feather']:
                 continue
             if path.name == 'secrets.toml' or path.name.startswith('.env'):
                 continue

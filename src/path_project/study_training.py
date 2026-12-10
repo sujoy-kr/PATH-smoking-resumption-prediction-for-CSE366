@@ -1,14 +1,10 @@
-"""Build, fit and evaluate the v2.4 multi-population study from raw PATH files.
-
-v2.4 adds: every eligible baseline per person (person-weighted), many more candidate
-inputs chosen by validation, bootstrap prediction intervals, subgroup and weighted checks.
+"""Build, fit and evaluate the multi-population study from raw PATH files.
 
 Three separately fitted populations (former, current, never-established smokers),
-each with its own event and evidence. Method as in v2.2:
-
-Differences from v2.1 (see docs/longitudinal_v2_2.md): no conditioning on future
-attendance beyond one follow-up interview; interval-censored likelihood; wave-7
-baselines; flexible baseline hazard; loss-aware IPCW stratified by baseline wave;
+each with its own event and evidence: one row per entry into a state
+(person-weighted evaluation), inputs chosen by validation, interval-censored
+likelihood, a flexible baseline hazard, loss-aware IPCW stratified by baseline
+wave, bootstrap prediction intervals, subgroup and weighted checks, and a
 synthetic independent-marginal explanation background (no participant rows).
 """
 from collections import Counter
@@ -19,16 +15,35 @@ import numpy as np
 import pandas as pd
 from sklearn.model_selection import train_test_split
 
-from path_project.cohort import (field_index, harmonize_features, json_write,
+from path_project.cohort import (field_index, fingerprint, harmonize_features, json_write,
     load_contract, read_wave, status_series)
-from path_project.documentation import fingerprint
-from path_project.evaluation import BoundaryError
-from path_project.longitudinal import history_status, wave_clock, months_between
+from path_project.errors import BoundaryError
 from path_project.study import CONFIG, read_config, sha256
 from path_project.survival import (PiecewiseHazardModel, censor_curves, horizon_metrics)
 from joblib import Parallel, delayed
 
 CLOCKS = ['midpoint', 'start', 'end']
+
+
+def wave_clock(config, position='midpoint'):
+    result = {}
+    for wave, (start, end) in config['wave_windows'].items():
+        start, end = pd.Timestamp(start), pd.Timestamp(end)
+        result[int(wave)] = start if position == 'start' else end if position == 'end' else start+(end-start)/2
+    return result
+
+
+def months_between(start, end):
+    return (end-start).total_seconds()/(86400*365.25/12)
+
+
+def history_status(value, outcome_coded=False):
+    """Normalize mapped outcome 0/1 versus baseline 1/2, preserving unknown."""
+    if pd.isna(value):
+        return None
+    if outcome_coded:
+        return {0: 2, 1: 1}.get(int(value))
+    return int(value) if int(value) in (1, 2) else None
 
 
 def suffix(position):
@@ -87,10 +102,10 @@ def choose_origin(records, baseline_waves, rule=None, event_current=1):
 
 
 def read_statuses(root, config):
-    cc, project, _, mapping = load_contract(root)
+    cc, mapping = load_contract(root)
     fields = field_index(mapping)
     people, audits = {}, []
-    for source in project['waves']:
+    for source in cc['waves']:
         wave = source['wave']
         names = {'former': cc['baseline_former_field'],
                  'p30': cc['baseline_p30_field'] if wave < 8 else cc['outcome_field'],
@@ -146,7 +161,7 @@ def extra_features(raw, wave):
 
 def read_features(root, config, chosen):
     """Harmonize baseline answers only for the (person, wave) pairs actually used."""
-    cc, project, _, mapping = load_contract(root)
+    cc, mapping = load_contract(root)
     extras = list(config['extra_feature_domains'])
     names = [n for n in dict.fromkeys(f for pop in config['populations'].values()
              for g in pop['groups'].values() for f in g['features']) if n not in extras]
@@ -157,7 +172,7 @@ def read_features(root, config, chosen):
             for origin in rows:
                 wanted.setdefault(origin['starting_wave'], set()).add(person)
     features = {}
-    for source in project['waves']:
+    for source in cc['waves']:
         wave = source['wave']
         if wave not in wanted:
             continue
@@ -459,9 +474,9 @@ def build_study(root):
     config = read_config(root)
     dirs = [root/config[k] for k in ['data_dir', 'artifact_dir', 'report_dir']]
     if any(p.exists() for p in dirs):
-        raise BoundaryError('Outputs already exist; preserve them and use a new version for changes.')
+        raise BoundaryError('Outputs already exist; move them aside before retraining.')
     cohorts, audit = build_cohorts(root, config)
-    mapping = json.loads((root/'configs/feature_mapping_final.json').read_text())
+    mapping = json.loads((root/'configs/feature_mapping.json').read_text())
     frames, models, results, summaries = {}, {}, {}, {}
     for pop, spec in config['populations'].items():
         print(f'--- {spec["label"]} ---', flush=True)
@@ -491,7 +506,7 @@ def build_study(root):
     data_dir, artifact_dir, report_dir = dirs
     union = sorted(set().union(*[f.columns for f in frames.values()]))
     pd.concat(frames.values(), ignore_index=True)[union].to_parquet(data_dir/'participants.parquet', index=False)
-    (artifact_dir/'model.json').write_text(json.dumps({'format': 'reclaim-survival-json-v4', 'version': config['version'], 'populations': models}))
+    (artifact_dir/'model.json').write_text(json.dumps({'format': 'reclaim-survival-json-v1', 'version': config['version'], 'populations': models}))
     json_write(report_dir/'summary.json', {'populations': summaries, 'wave_audit': audit['wave_audit']})
     json_write(report_dir/'results.json', results)
     outputs = [artifact_dir/'model.json', report_dir/'summary.json', report_dir/'results.json']
